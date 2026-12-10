@@ -1,0 +1,82 @@
+[
+  {
+    "arm": "original",
+    "kind": "Edges",
+    "trial": 1,
+    "wall_s": 36.9,
+    "cpu_s": 14.96,
+    "rss_kib": 6766008,
+    "major_faults": 113604,
+    "artifact_bytes": 2598800
+  },
+  {
+    "arm": "original",
+    "kind": "Edges",
+    "trial": 2,
+    "wall_s": 10.54,
+    "cpu_s": 9.99,
+    "rss_kib": 6877892,
+    "major_faults": 0,
+    "artifact_bytes": 2598800
+  },
+  {
+    "arm": "original",
+    "kind": "Middle",
+    "trial": 1,
+    "wall_s": 5.69,
+    "cpu_s": 5.75,
+    "rss_kib": 6813696,
+    "major_faults": 320,
+    "artifact_bytes": 1025016
+  },
+  {
+    "arm": "original",
+    "kind": "Middle",
+    "trial": 2,
+    "wall_s": 5.65,
+    "cpu_s": 5.7,
+    "rss_kib": 6824772,
+    "major_faults": 0,
+    "artifact_bytes": 1025016
+  },
+  {
+    "arm": "variant",
+    "kind": "Edges",
+    "trial": 1,
+    "wall_s": 17.26,
+    "cpu_s": 16.81,
+    "rss_kib": 6947740,
+    "major_faults": 189,
+    "artifact_bytes": 4194960
+  },
+  {
+    "arm": "variant",
+    "kind": "Edges",
+    "trial": 2,
+    "wall_s": 16.87,
+    "cpu_s": 17.09,
+    "rss_kib": 6934176,
+    "major_faults": 0,
+    "artifact_bytes": 4194960
+  },
+  {
+    "arm": "variant",
+    "kind": "Middle",
+    "trial": 1,
+    "wall_s": 7.3,
+    "cpu_s": 7.41,
+    "rss_kib": 6832356,
+    "major_faults": 13,
+    "artifact_bytes": 1921624
+  },
+  {
+    "arm": "variant",
+    "kind": "Middle",
+    "trial": 2,
+    "wall_s": 7.14,
+    "cpu_s": 7.2,
+    "rss_kib": 6846372,
+    "major_faults": 0,
+    "artifact_bytes": 1921624
+  }
+]

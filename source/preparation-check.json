@@ -1,0 +1,12 @@
+{
+  "scope": "offline disposable source overlay application; no Lean compilation",
+  "pinned_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "dry_run": "PASS",
+  "application": "PASS",
+  "source_hashes_verified": 50,
+  "patched_source_hashes_verified": 3,
+  "lake_toml_parse": "PASS",
+  "static_project_import_names_match": "851/851",
+  "clean_source_build": "NOT_RUN",
+  "independent_formal_reproduction": "NOT_ESTABLISHED"
+}

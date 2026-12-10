@@ -1,0 +1,18 @@
+Riemann Proof Distillation — AI-assisted derivative research snapshot F23–F25.
+Project coordination: Joan Abad Batalla (JoanAbad82). Research, formalization and audits assisted by ChatGPT.
+
+This material builds on the announced Lean proof by Levent Alpöge with Claude,
+and the readable rewritten edition at lsernau/grh-lean, commit
+72fead102f663d5c7a407964a13dc0cf9d977207, directory grh/.
+Upstream identifies the Lean text and documentation as written by Claude (AI).
+Upstream NOTICE: Copyright 2026 Anthropic, PBC; Apache License, Version 2.0.
+The upstream NOTICE, LICENSE and ATTRIBUTION.md are preserved under third_party/upstream/.
+Mathlib contributors and other dependencies are credited by upstream.
+Lean v4.35.0 and Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679 are dependencies, not distributed binaries.
+
+RPD modifies Edges.lean and ElementaryDivisorTheorem.lean (F20) and
+OneSidedBound.lean (F23). The three patch files explicitly identify these changes.
+The original upstream proof and copyright are not claimed as our own.
+Original RPD contributions and these notes are offered under Apache-2.0,
+subject to the retained third-party notices and applicable licenses.
+No independent proof, priority, peer review or endorsement is claimed.

@@ -1,0 +1,452 @@
+[
+  {
+    "module": "ActualAlgebraicModel",
+    "file": "source/rpd/ActualAlgebraicModel.lean",
+    "origin": "F04-algebraic-01/candidates/ActualAlgebraicModel.lean",
+    "sha256": "313c30eb4d8b844b7b7123649effd337e5afd9f7d8f11b0c9d6d1e7bbcb0d92e",
+    "historical_olean_sha256": "469a180c057ca8748e1a2c1675ba8093fd41e4fd468635e29ba314ca9b34e788",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 9
+  },
+  {
+    "module": "ActualB",
+    "file": "source/rpd/ActualB.lean",
+    "origin": "F13-direct-B-bridge-01/candidates/ActualB.lean",
+    "sha256": "5530c1240a1391519ff512739ef2d3bd629958a943e5156a8edb2fbfaa818847",
+    "historical_olean_sha256": "3e37177e2206d723e377b5ce50ae2854cdf117c06b0bd73714ee12e21fba4815",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 2
+  },
+  {
+    "module": "ActualCoordinates",
+    "file": "source/rpd/ActualCoordinates.lean",
+    "origin": "F04-algebraic-01/candidates/ActualCoordinates.lean",
+    "sha256": "da196fa799a534828c2c37704bdb6d1d1d157c73c5e8434b424dd2e7926dac92",
+    "historical_olean_sha256": "f661523a5bf86aa9fab1f92e008dfa65a8e0b987961de71ccd1a857ab6c9b879",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 3
+  },
+  {
+    "module": "ActualFactor",
+    "file": "source/rpd/ActualFactor.lean",
+    "origin": "F04-algebraic-01/candidates/ActualFactor.lean",
+    "sha256": "3c152dda700770f6a29f9a676f98a24c6fa32446b9d60b4f056f92fbb18965c3",
+    "historical_olean_sha256": "7b53f1f3ecf73acd6d71370298e8cfd6d0d22d7d3fcbbe9a782270da29f50511",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 9
+  },
+  {
+    "module": "ActualFormSpan",
+    "file": "source/rpd/ActualFormSpan.lean",
+    "origin": "F04-algebraic-01/candidates/ActualFormSpan.lean",
+    "sha256": "ff0057ff340d1c2f08171b96f97df40117f1cd0011ac43e026a04dd1f35fdf80",
+    "historical_olean_sha256": "e440ab0a4b00f91fda408afacdd3ee2777632e7dc9645dd63211aa123bab9cd5",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 8
+  },
+  {
+    "module": "ActualImageIndex",
+    "file": "source/rpd/ActualImageIndex.lean",
+    "origin": "F06-actual-image-index-01/candidates/ActualImageIndex.lean",
+    "sha256": "88601a8350005bd8eddac772b7b940879f1df9aac81448372231a1c4145c9dbd",
+    "historical_olean_sha256": "cc203c07a8cac9d0934378859c391643ad50e7f99a4490e3af5f4c6b1a8efb16",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 11
+  },
+  {
+    "module": "ActualPair",
+    "file": "source/rpd/ActualPair.lean",
+    "origin": "F03-actualpair-01/candidates/ActualPair.lean",
+    "sha256": "c6dc7aa8399567c6e5ba9161c2f8c6c56efed49e52c57fed917536c35e3c613c",
+    "historical_olean_sha256": "baa675165c2e410501c5c794310881897ab20319e68404fbdcb5fc02c4f0b2a8",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 7
+  },
+  {
+    "module": "ActualPoincareIndex",
+    "file": "source/rpd/ActualPoincareIndex.lean",
+    "origin": "F06-actual-image-index-01/candidates/ActualPoincareIndex.lean",
+    "sha256": "f39a6068a1cf50620c361ee2c258ce2331b3b9861336e20a56fb1cef3f00bb90",
+    "historical_olean_sha256": "36ea13cd1dba588770628995d042c539fb23117a046313e400eca324c7d61ef7",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 30
+  },
+  {
+    "module": "AlgebraicDenominators",
+    "file": "source/rpd/AlgebraicDenominators.lean",
+    "origin": "F04-exceptional-01/candidates/AlgebraicDenominators.lean",
+    "sha256": "75cc707ba2310ae3bf87e94ab3afde064155a46cec5886025912e476fa2b5b26",
+    "historical_olean_sha256": "572417fce69ca20baebf696ecb5f1d467536fa22befa1461c8506bcf82e50f0a",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 5
+  },
+  {
+    "module": "AlgebraicDescent",
+    "file": "source/rpd/AlgebraicDescent.lean",
+    "origin": "F04-algebraic-01/candidates/AlgebraicDescent.lean",
+    "sha256": "7cf9c778e5f8dc4b45a841f5342e1c867f2776ba1c80bfa17e030bd0c6f4807a",
+    "historical_olean_sha256": "c2b75afcbb3aaca564dd0538fb2ebddcc69838a2d754e495a0b158c7fd61c29d",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 5
+  },
+  {
+    "module": "AlgebraicRoot",
+    "file": "source/rpd/AlgebraicRoot.lean",
+    "origin": "F04-algebraic-01/candidates/AlgebraicRoot.lean",
+    "sha256": "862816dd577525ce6ebe2c8dadbd281b07895938523d0c5104a5bba56a15e26a",
+    "historical_olean_sha256": "f19c75253df2322efb2bb039217a5e7543cef24e9cee428e3662c98fb9b28865",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 5
+  },
+  {
+    "module": "AverageDefect",
+    "file": "source/rpd/AverageDefect.lean",
+    "origin": "F13-direct-B-bridge-01/candidates/AverageDefect.lean",
+    "sha256": "402364569d8c9539cbc2ac42196db9a9565278401fd941072b57edce43599d47",
+    "historical_olean_sha256": "3c92e481cf030f039c8a68d5958aefc67a25316ea35ecbb2f8e413c82b2f16d2",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 4
+  },
+  {
+    "module": "CoefficientField",
+    "file": "source/rpd/CoefficientField.lean",
+    "origin": "F04-algebraic-01/candidates/CoefficientField.lean",
+    "sha256": "b498fa658e9016af8fe7e7923ce8fd979f4c31674682f0c6168748b2e0726e57",
+    "historical_olean_sha256": "74eb7eac17bf50a43d8dc32452d118c3272d5d2f010475c1b1a2481f6219cf24",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 9
+  },
+  {
+    "module": "CommonExceptional",
+    "file": "source/rpd/CommonExceptional.lean",
+    "origin": "F04-exceptional-01/candidates/CommonExceptional.lean",
+    "sha256": "854f3ba40ca9cec6d80512e7958fd8dffa143a62d06ab6deac4da6bd1f15b325",
+    "historical_olean_sha256": "7a92750c57a593be3f86a96ee77ce1fbb8640cb49b786ed0082e59b208fda6f3",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 17
+  },
+  {
+    "module": "Compatibility",
+    "file": "source/rpd/Compatibility.lean",
+    "origin": "F12-direct-B-formal-01/candidates/Compatibility.lean",
+    "sha256": "8337737742d07dcf888091ac767b7b52a815d5cd6c30895ce5f972ce36e56e1d",
+    "historical_olean_sha256": "33f1e954508a141a07bbfd2a07d72f63b04ae603e437d4c084c340606d955cba",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 1
+  },
+  {
+    "module": "CompleteTerminal",
+    "file": "source/rpd/CompleteTerminal.lean",
+    "origin": "F22-terminal-arithmetic-01/candidates/CompleteTerminal.lean",
+    "sha256": "6524bbaaef72c508a93484c5ab4b76902aac64e69e4d4e2f52ccaebe7a71fbad",
+    "historical_olean_sha256": "ea45e58a2056fa2f2238819d4016882edb5ed6b0c521f0521deb71f3bef8ffe7",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 1
+  },
+  {
+    "module": "Cutoff",
+    "file": "source/rpd/Cutoff.lean",
+    "origin": "F13-direct-B-bridge-01/candidates/Cutoff.lean",
+    "sha256": "4145b0325a9b5e01c682bde9ceb5c226539a035d28c9493bcb30433b4bb18893",
+    "historical_olean_sha256": "0ec9ac381a142741b2dc9213740fc4ee95febbd271dabf6d3b06471ac554fbbb",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 2
+  },
+  {
+    "module": "DirectProduct",
+    "file": "source/rpd/DirectProduct.lean",
+    "origin": "F12-direct-B-formal-01/candidates/DirectProduct.lean",
+    "sha256": "bde685b03b70781321f4d2912fdb367fa06fda62d3ff257207060bb03a319f41",
+    "historical_olean_sha256": "80efc24da5f3dbfcd4e6d6f680b84b89d3f7b52ddc4502fb9ce5bf4df26950e8",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 4
+  },
+  {
+    "module": "ExplicitExceptional",
+    "file": "source/rpd/ExplicitExceptional.lean",
+    "origin": "F04-exceptional-01/candidates/ExplicitExceptional.lean",
+    "sha256": "77ecb40706ea1932acecf974eb88779998bbb5fe29535304902aa607467d6659",
+    "historical_olean_sha256": "17a14c7e29934ee0050770c1a11526411071041a402cff8feb601f59f8be1fbf",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 4
+  },
+  {
+    "module": "ExplicitGain",
+    "file": "source/rpd/ExplicitGain.lean",
+    "origin": "F14-identity-terminal-01/candidates/ExplicitGain.lean",
+    "sha256": "cdfb00e5b75b97d2ce546bc78a86d5bbe8d31cbcdf3aa832f68d72de7e544607",
+    "historical_olean_sha256": "dfb1af145d19cf7a60e16f1c9015d607261f6aaa80d6d0adfbe6c1377a2ca950",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 4
+  },
+  {
+    "module": "ExplicitShort",
+    "file": "source/rpd/ExplicitShort.lean",
+    "origin": "F14-identity-terminal-01/candidates/ExplicitShort.lean",
+    "sha256": "3bf7c36ea9ce1f47b6cd27e68a95c42b6823ea3f5ad7aa6beb32f6c3280dcb7c",
+    "historical_olean_sha256": "6239ccdd54f8168bd49b3a79d52c1ebdd86570cc343d7d3dba72332ee58ea4ef",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 2
+  },
+  {
+    "module": "FiniteClassModel",
+    "file": "source/rpd/FiniteClassModel.lean",
+    "origin": "F04-algebraic-01/candidates/FiniteClassModel.lean",
+    "sha256": "a9e57f5b5c26ed8eb7f8d997f3aed48a3ce5c6c0d9b66bab88802801c39c8f6f",
+    "historical_olean_sha256": "d9b74097c39453e440e304b5bf2c0426e61abac297f20f76ea5be85bb2b7cd8b",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 5
+  },
+  {
+    "module": "FrameSelection",
+    "file": "source/rpd/FrameSelection.lean",
+    "origin": "F13-direct-B-bridge-01/candidates/FrameSelection.lean",
+    "sha256": "7ed0a1eedaedcc0be7acd6f2d7a0a11abd752dae44d08f2679a25887c885e256",
+    "historical_olean_sha256": "7cc06e41b9322be8ce8bb92d3f730443e038a6acbb93bcbcac998b9b6789e085",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 4
+  },
+  {
+    "module": "GoodLiftConcrete",
+    "file": "source/rpd/GoodLiftConcrete.lean",
+    "origin": "F03-good-01/candidates/GoodLiftConcrete.lean",
+    "sha256": "be254a819a4adec3f4cf288ec088530ec0988efda263851db3d43c8422cb4d91",
+    "historical_olean_sha256": "a650420e1a29030585ab059567db6f6d09fdbe35c8f151996380ceb00eaeaf84",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 2
+  },
+  {
+    "module": "GoodLiftStatements",
+    "file": "source/rpd/GoodLiftStatements.lean",
+    "origin": "F03-good-01/candidates/GoodLiftStatements.lean",
+    "sha256": "dbc9391a03d10dac4641f0151303f85f5dba26fb0c4672b0af59d88768eedb92",
+    "historical_olean_sha256": "3a1a72e2778cba04f7641f8a4e2caa46228dfa8331772527732391b28609bb69",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 6
+  },
+  {
+    "module": "GroupLifts",
+    "file": "source/rpd/GroupLifts.lean",
+    "origin": "F04-group-01/candidates/GroupLifts.lean",
+    "sha256": "23aa3d6ba6587e8d4a2c1cfb3eae0aa116f14aed95937ee8de777cf0d3b080e4",
+    "historical_olean_sha256": "988184d7ae5c69265b3834b2c442b180655312a04ad7c7b1d61e56079da91177",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 10
+  },
+  {
+    "module": "GroupUnit",
+    "file": "source/rpd/GroupUnit.lean",
+    "origin": "F04-group-01/candidates/GroupUnit.lean",
+    "sha256": "8a237f2b89186c30e17a9b4fa46c6e7d60452d3e5e76181fb7889b87ecdb76cb",
+    "historical_olean_sha256": "f817b3a00729f72afeda98295c810ad4d66711d4ca9685e59845d66e18beb5c0",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 3
+  },
+  {
+    "module": "HeckeLifts",
+    "file": "source/rpd/HeckeLifts.lean",
+    "origin": "F04-hecke-01/candidates/HeckeLifts.lean",
+    "sha256": "77499b977b0836b7ea40802b02e91d4eb3e015f5b55b9d8655a405c45d1776df",
+    "historical_olean_sha256": "5f94e06005def197ec42bddc6e61b1ce862741b2af9791de05a95b23e98aeca7",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 15
+  },
+  {
+    "module": "HybridClosed",
+    "file": "source/rpd/HybridClosed.lean",
+    "origin": "F05-hybrid-consumer-01/candidates/HybridClosed.lean",
+    "sha256": "2602c3d47b537b08f56ad0aa1094035c42dc990643f3a96a0434966fb4e13a4e",
+    "historical_olean_sha256": "898b6269239e3b1af7050f03f4d030732d0cfa2c4f4de7ed0b9c98e0545b0dc6",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 0
+  },
+  {
+    "module": "HybridClosure",
+    "file": "source/rpd/HybridClosure.lean",
+    "origin": "F04-hybrid-01/candidates/HybridClosure.lean",
+    "sha256": "c27623551b800231a3f4f390c338ea750b9d80ba76222c37052e5e7e8f16156f",
+    "historical_olean_sha256": "7fdecc665011c50610edce07a87d492c979b78eecd6daa10a6b2e039d662464e",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 2
+  },
+  {
+    "module": "HybridConsumer",
+    "file": "source/rpd/HybridConsumer.lean",
+    "origin": "F05-hybrid-consumer-01/candidates/HybridConsumer.lean",
+    "sha256": "4098eed079780192cfb8268d8ac32939de64c04496f3eb8c3ce94f74fdfa22ce",
+    "historical_olean_sha256": "e1e981f912ab796f62ec90916f433ebbcbcda93ecb6295c23bc770d73dfe5d96",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 0
+  },
+  {
+    "module": "HybridFamily",
+    "file": "source/rpd/HybridFamily.lean",
+    "origin": "F04-hybrid-01/candidates/HybridFamily.lean",
+    "sha256": "541bf0820f2dc051e24fa6215fe18130f84a306c2b71389b9ed6744919fda962",
+    "historical_olean_sha256": "c87011dcccce51d2cbd224e97212db317b071a7359d57eb0be6a21beccc42270",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 10
+  },
+  {
+    "module": "HybridSelected",
+    "file": "source/rpd/HybridSelected.lean",
+    "origin": "F05-hybrid-consumer-01/candidates/HybridSelected.lean",
+    "sha256": "c54bc87dba7f9493269ddba03cefb2a9d0e8150fb76920a61b851ea538d506dc",
+    "historical_olean_sha256": "4c9b1e333c6a42a8d98bdc6f3850baf7e3d9e3a8314e4d4a4d1520fc01e620d0",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 12
+  },
+  {
+    "module": "IdentityIndex",
+    "file": "source/rpd/IdentityIndex.lean",
+    "origin": "F14-identity-terminal-01/candidates/IdentityIndex.lean",
+    "sha256": "fcd181e928e5bd7648322593180733e3a1b9ac3065c7ef1f2648601d4d1a3c7e",
+    "historical_olean_sha256": "4ee7ffc9fd628fc68f0a7ff8435d95b474cc8fe8aa15041bf49bb8dd2a5f3a77",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 1
+  },
+  {
+    "module": "IntegralGroup",
+    "file": "source/rpd/IntegralGroup.lean",
+    "origin": "F04-group-01/candidates/IntegralGroup.lean",
+    "sha256": "67a689ce9d86f80fbf014c97d7bd8df9982f74a4a3012e220cee557eebddee76",
+    "historical_olean_sha256": "25d6198ac60e44b712fcb85075b0342fea7b4b614fd913fca0de41fc3ec0625f",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 3
+  },
+  {
+    "module": "IntegralHecke",
+    "file": "source/rpd/IntegralHecke.lean",
+    "origin": "F04-hecke-01/candidates/IntegralHecke.lean",
+    "sha256": "3618ada92a5c887e5370da8c282e150389c4726b5ef5e68a8921475738ef962c",
+    "historical_olean_sha256": "9e754dc97f25121593f7538b7a32561f3f7320d9106b47b21aff09e568ebeb3a",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 6
+  },
+  {
+    "module": "IntegralKernel",
+    "file": "source/rpd/IntegralKernel.lean",
+    "origin": "F04-integral-01/candidates/IntegralKernel.lean",
+    "sha256": "3be9035bdcce96d4b2cf2e6a8cc28cb3f17c6fefeb40ae51d809973bef976a30",
+    "historical_olean_sha256": "837ab87afb7886ff9fafec2e50d983c1cc230fa77f2a7535debf564d91d6dae5",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 8
+  },
+  {
+    "module": "IntegralLifts",
+    "file": "source/rpd/IntegralLifts.lean",
+    "origin": "F04-integral-01/candidates/IntegralLifts.lean",
+    "sha256": "211ff9d54a2569bbfd83f4f57864e5835b342f67a3ae4c8b88d953b64fcffd65",
+    "historical_olean_sha256": "e5bc0174da2bf4e3a91916f2250020931559f252d03669fe9f4758f64f51a48c",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 9
+  },
+  {
+    "module": "KernelProjection",
+    "file": "source/rpd/KernelProjection.lean",
+    "origin": "pilot/KernelProjection.lean",
+    "sha256": "77f4603a442bcdf071ffcd9bcc1917cf852d98490fef165518e12b802e75858c",
+    "historical_olean_sha256": "d53972b25bcb6e9275f9fa7a109fdb590d155a9dc55f56dcc0c80d6cd1755883",
+    "source_manifest_match": false,
+    "f23_reachable_declarations": 13
+  },
+  {
+    "module": "OriginalProviderBridge",
+    "file": "source/rpd/OriginalProviderBridge.lean",
+    "origin": "F04-provider-04/candidates/OriginalProviderBridge.lean",
+    "sha256": "d284b681889f9beb11546a4cd3778d113646f7bf43b3ca87664e711c68cc9840",
+    "historical_olean_sha256": "953ee6293c43be02b9e1fa4d7adeb2c8495e3c86c0d042dcc522784e1390c0ac",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 4
+  },
+  {
+    "module": "ScalarExtension",
+    "file": "source/rpd/ScalarExtension.lean",
+    "origin": "F04-algebraic-01/candidates/ScalarExtension.lean",
+    "sha256": "19c32711b66fe8fd01acdccd93bb18b44a6ed735d6fcf69e2b57cb3e3bf0e568",
+    "historical_olean_sha256": "8335c47fef1f08a6c92596e5e03bee572693b969998ea0043653cef4e2eda425",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 28
+  },
+  {
+    "module": "SpectralSaturation",
+    "file": "source/rpd/SpectralSaturation.lean",
+    "origin": "F12-direct-B-formal-01/candidates/SpectralSaturation.lean",
+    "sha256": "9a233c1c09c9e13b5f663ae6c2e47dcf25730ccd4261bfc9f64d10e70ab085f4",
+    "historical_olean_sha256": "66223b6647f2ecd32aa50ecfd40e48b24908bd86e7831ba9c2234bedc8030a49",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 7
+  },
+  {
+    "module": "TerminalArithmetic",
+    "file": "source/rpd/TerminalArithmetic.lean",
+    "origin": "F22-terminal-arithmetic-01/candidates/TerminalArithmetic.lean",
+    "sha256": "29c1f65a5a079dcf175edea68371ecefb25db3edb38b07465bbeced63b2ca922",
+    "historical_olean_sha256": "46570471dead1d8573ebd2027c740ec7af83380f0916e3cc7ad5d1604b6b7d63",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 1
+  },
+  {
+    "module": "TerminalIdentity",
+    "file": "source/rpd/TerminalIdentity.lean",
+    "origin": "F14-identity-terminal-01/candidates/TerminalIdentity.lean",
+    "sha256": "1e6cdf6873b6491013e89785cf2c4723a6be6b62aae9c9b756ecb47f9d49d36b",
+    "historical_olean_sha256": "d220b01a04981468f8891adb9f9bd567bfefaee23980ddabdab7f2d0e4695408",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 5
+  },
+  {
+    "module": "TrivialComponents",
+    "file": "source/rpd/TrivialComponents.lean",
+    "origin": "F03-trivial-02/candidates/TrivialComponents.lean",
+    "sha256": "daaad0c32e6c9fac42d0cd58ab49561ead39645b50a49ce6b5e95558428422c9",
+    "historical_olean_sha256": "9a220817a11fbe1c5a570c412b5d049bbb5c706dd54b5ac2a6cb8f77476dafe2",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 6
+  },
+  {
+    "module": "TrivialLiftRank",
+    "file": "source/rpd/TrivialLiftRank.lean",
+    "origin": "F03-trivial-01/candidates/TrivialLiftRank.lean",
+    "sha256": "62f3335a7baca60bd6d8d604a8bedf06f7d14a6fd463d1afd3531c52bbdc4e0d",
+    "historical_olean_sha256": "972a1b97e10b3fe26360ebf323a1d8b2041c03531bb930dab5a3c1f595c88fda",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 0
+  },
+  {
+    "module": "TrivialStatements",
+    "file": "source/rpd/TrivialStatements.lean",
+    "origin": "F03-trivial-02/candidates/TrivialStatements.lean",
+    "sha256": "e2d2ff8618f24efc201f985330cad124cf8ffab3a9345a253ce7cec3e8435587",
+    "historical_olean_sha256": "e072e28f4162b9c90ee9e588b2b545ee0c81fdd01663067954efce8c94be2580",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 5
+  },
+  {
+    "module": "UniformKernel",
+    "file": "source/rpd/UniformKernel.lean",
+    "origin": "F03-lifts-01/candidates/UniformKernel.lean",
+    "sha256": "712a24c18e3ead9b30739b27de3967952b78cad1d7590b0870d023b9826fdad1",
+    "historical_olean_sha256": "07fffdb720169c5f81943de06c74de1c867f7929aecaad80ccd0a21cf58ed555",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 1
+  },
+  {
+    "module": "UniformLocal",
+    "file": "source/rpd/UniformLocal.lean",
+    "origin": "F04-exceptional-01/candidates/UniformLocal.lean",
+    "sha256": "31f44633d899aaf425e017b525fff8f4e93d2c5dd2b7f411a224ceb9353a62d2",
+    "historical_olean_sha256": "eb8440adfd9249ba74354069ece1f431b30b362e3e6651b069bf5388a45ac10a",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 7
+  },
+  {
+    "module": "ZeroConsumer",
+    "file": "source/rpd/ZeroConsumer.lean",
+    "origin": "F04-hybrid-01/candidates/ZeroConsumer.lean",
+    "sha256": "4c3522b91acc18943b3ac9faa66de7ba30cbdf65ef63f5ffeac7154d97c0b17b",
+    "historical_olean_sha256": "6eb85af2d979e644438293c9502128e4450a182bd476c573620b77cdd4a5443e",
+    "source_manifest_match": true,
+    "f23_reachable_declarations": 6
+  }
+]

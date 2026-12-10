@@ -1,0 +1,94 @@
+riemannHypothesis : RiemannHypothesis
+riemannZeta_eq_zero_re : RiemannZetaZerosOnLine
+LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf
+LFunction_eq_zero_re : DirichletLZerosOnLine
+LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine
+FULL_FINAL_UNION visited=220349 missing=0 AXIOMS=[Quot.sound, Classical.choice, propext]
+REQUIRED New.grh: true
+REQUIRED New.eventually_primeRemainder_le_rpow: true
+REQUIRED New.eventually_primeRemainder_natCast_le: true
+REQUIRED New.Data.primeRemainder_le: true
+REQUIRED New.Data.rpd_star_inequality: true
+REQUIRED New.Data.rpd_star_inequality_of_common_seesaw: true
+REQUIRED New.Data.seesaw_identity: true
+REQUIRED New.Data.rpd_star_inequality_of_identity_images: true
+REQUIRED New.Data.rpd_span_short_explicit: true
+REQUIRED New.Data.rpd_enough_explicit_forms: true
+REQUIRED New.Data.rpd_exists_image_integral_forms_long_closed: true
+REQUIRED New.Data.rpd_actualPoincare_imageIndex_of_local: true
+REQUIRED New.Data.exists_colengthDvd_gaugeLe_compositeLift: true
+REQUIRED New.FrobeniusCycle.elementary_divisors: true
+REQUIRED New.FrobeniusCycle.exists_originFunctions_factorization_det_dvd: true
+REQUIRED New.exists_finset_card_le_smul_top_le_sup_span: true
+FORBIDDEN New.star_inequality: false; ENV=false
+FORBIDDEN New.Data.divisibilityError: false; ENV=false
+FORBIDDEN New.Data.normalizedPoincare: false; ENV=false
+FORBIDDEN New.Data.indexLe_normalizedPoincare: false; ENV=false
+FORBIDDEN New.Data.span_short_integralRamified_eq_top: false; ENV=false
+FORBIDDEN New.Data.enough_forms: false; ENV=false
+FORBIDDEN New.Data.integral_forms_long: false; ENV=true
+FORBIDDEN New.exists_elementary_divisors_mod_summand: false; ENV=true
+FORBIDDEN New.card_add_card_le_mul_finrank: false; ENV=true
+FORBIDDEN New.card_le_mul_finrank_of_dual_rows: false; ENV=true
+FORBIDDEN New.exists_mul_inv_eq_mul_diagonal: false; ENV=true
+FORBIDDEN New.prod_dvd_pow_sum_card: false; ENV=true
+FORBIDDEN New.FrobeniusCycle.dvd_of_forall_dvd_mul_inv_apply: false; ENV=true
+FORBIDDEN sorryAx: false; ENV=true
+ROOT_PATH riemannHypothesis: [riemannHypothesis,
+ New.grh,
+ New.eventually_primeRemainder_le_rpow,
+ New.eventually_primeRemainder_natCast_le,
+ New.Data.primeRemainder_le,
+ New.Data.rpd_star_inequality]
+ROOT_PATH riemannZeta_eq_zero_re: [riemannZeta_eq_zero_re,
+ riemannHypothesis,
+ New.grh,
+ New.eventually_primeRemainder_le_rpow,
+ New.eventually_primeRemainder_natCast_le,
+ New.Data.primeRemainder_le,
+ New.Data.rpd_star_inequality]
+ROOT_PATH LFunction_ne_zero_of_half_lt_re: [LFunction_ne_zero_of_half_lt_re,
+ New.grh,
+ New.eventually_primeRemainder_le_rpow,
+ New.eventually_primeRemainder_natCast_le,
+ New.Data.primeRemainder_le,
+ New.Data.rpd_star_inequality]
+ROOT_PATH LFunction_eq_zero_re: [LFunction_eq_zero_re,
+ New.grh,
+ New.eventually_primeRemainder_le_rpow,
+ New.eventually_primeRemainder_natCast_le,
+ New.Data.primeRemainder_le,
+ New.Data.rpd_star_inequality]
+ROOT_PATH LFunction_eq_zero_re_of_isPrimitive: [LFunction_eq_zero_re_of_isPrimitive,
+ LFunction_eq_zero_re,
+ New.grh,
+ New.eventually_primeRemainder_le_rpow,
+ New.eventually_primeRemainder_natCast_le,
+ New.Data.primeRemainder_le,
+ New.Data.rpd_star_inequality]
+RETAINED_GLOBAL New.IsValuationPair.hermite: true
+RETAINED_GLOBAL New.IsValuationPair.smith_normal_form: true
+RETAINED_GLOBAL Submodule.le_of_le_smul_of_le_jacobson_bot: true
+FINAL_FIVE_ROOTS_PASS
+	User time (seconds): 30.39
+	System time (seconds): 2.27
+	Percent of CPU this job got: 94%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:34.41
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 9636144
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 40318
+	Minor (reclaiming a frame) page faults: 263715
+	Voluntary context switches: 8353
+	Involuntary context switches: 579
+	Swaps: 0
+	File system inputs: 1952776
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

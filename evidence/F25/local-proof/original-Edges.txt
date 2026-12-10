@@ -1,0 +1,30 @@
+TYPE ∀ {N k n : ℕ} {W O : Type} [inst : NeZero N] [inst_1 : CommRing W] [inst_2 : IsLocalRing W] [inst_3 : CommRing O]
+  (T : New.FrobeniusCycle N W O) {X : Type u_1} {E : Type u_2} [inst_4 : Fintype X] [inst_5 : DecidableEq X]
+  [inst_6 : Fintype E] [DecidableEq E] {r : ℕ} {src : E → X} {g : E → GL (Fin k) W} [inst_8 : IsDomain O]
+  [inst_9 : ValuationRing O],
+  (Function.Surjective fun e => (src e, ↑(g e)⁻¹)) →
+    ∀ {x : ℕ},
+      (∀ (β : New.Exponents N k n), T.depth k n r β ≤ x) →
+        ∃ Q R d,
+          (∀ (φ : X × New.Exponents N k n → O), Q.mulVec φ ∈ T.originFunctions n r src g) ∧
+            R * Q = 1 ∧
+              Q * d = T.edgeRestriction n r src g ∧
+                d.det ∣
+                  T.sqrtPrime ^
+                    (Fintype.card X *
+                      ∑ δ ∈ Finset.range x,
+                        Module.finrank (IsLocalRing.ResidueField O)
+                          ↥((New.FrobeniusCycle.map (IsLocalRing.residue O) T).deepForms k n r (δ + 1)))
+PROOF_METRICS root=New.FrobeniusCycle.exists_originFunctions_factorization_det_dvd closure=27430 local_decls=35 local_theorems=30 root_nodes=749697 local_nodes=2519374 axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+KERNEL_GROUP trial=1 ns=97916224 checked=30
+KERNEL_GROUP trial=2 ns=96345277 checked=30
+KERNEL_GROUP trial=3 ns=93592984 checked=30
+METRICS_PASS
+<workspace>/F25-efficiency-comparison-01/ProofMetrics.lean:18:6: warning: Variable name `names` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _names
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

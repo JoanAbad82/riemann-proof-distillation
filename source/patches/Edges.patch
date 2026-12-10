@@ -1,0 +1,512 @@
+--- a/grh/src/New/UpperBound/ElementaryDivisors/Edges.lean
++++ b/grh/src/New/UpperBound/ElementaryDivisors/Edges.lean
+@@ -84,6 +84,263 @@
+   refine ⟨U.val.submatrix id ι * K.val, K⁻¹.val * U⁻¹.val.submatrix ι id, P, t, ?_, ?_⟩
+   · rw [Matrix.mul_assoc, ← Matrix.mul_assoc _ _ K.val, hU, Matrix.one_mul, K.inv_mul]
+   · simp only [hJ, Matrix.mul_assoc, P.mul_inv, Matrix.mul_one]
++
++/-- Direct finite divisibility selection; no normal form. -/
++private lemma rpd_min_dvd {O A : Type*} [CommRing O] [IsDomain O] [ValuationRing O]
++    [Fintype A] [Nonempty A] (f : A → O) : ∃ a : A, ∀ b : A, f a ∣ f b := by
++  classical
++  have hex (s : Finset A) : s.Nonempty → ∃ a ∈ s, ∀ b ∈ s, f a ∣ f b := by
++    induction s using Finset.induction_on with
++    | empty => simp
++    | @insert a s ha ih =>
++      intro _
++      by_cases hs : s.Nonempty
++      · obtain ⟨b,hb,hmin⟩ := ih hs
++        rcases ValuationRing.dvd_total (f a) (f b) with hab | hba
++        · refine ⟨a,mem_insert_self _ _,fun c hc ↦ ?_⟩
++          rcases mem_insert.mp hc with rfl | hc
++          · exact dvd_rfl
++          · exact hab.trans (hmin c hc)
++        · refine ⟨b,mem_insert_of_mem hb,fun c hc ↦ ?_⟩
++          rcases mem_insert.mp hc with rfl | hc
++          · exact hba
++          · exact hmin c hc
++      · rw [Finset.not_nonempty_iff_eq_empty.mp hs]
++        exact ⟨a,by simp,by simp⟩
++  obtain ⟨a,_,ha⟩ := hex univ univ_nonempty
++  exact ⟨a,fun b ↦ ha b (mem_univ _)⟩
++
++/-- A common divisor of full-size row minors divides every square row combination. -/
++private lemma rpd_minor_dvd_det {O I K : Type*} [CommRing O]
++    [Fintype I] [DecidableEq I] [Fintype K] (J : Matrix K I O) (H : Matrix I K O)
++    (a : O) (ha : ∀ f : I → K, a ∣ (J.submatrix f id).det) :
++    a ∣ (H * J).det := by
++  classical
++  have he : H * J = (fun i ↦ ∑ j, H i j • J j) := by
++    ext i j
++    simp [Matrix.mul_apply, Finset.sum_apply]
++  rw [he]
++  change a ∣ (Matrix.detRowAlternating : (I → O) [⋀^I]→ₗ[O] O).toMultilinearMap
++    (fun i ↦ ∑ j, H i j • J j)
++  rw [MultilinearMap.map_sum]
++  apply dvd_sum
++  intro f _
++  change a ∣ (Matrix.detRowAlternating : (I → O) [⋀^I]→ₗ[O] O) (fun i ↦ H i (f i) • J (f i))
++  rw [AlternatingMap.map_smul_univ]
++  exact (ha f).mul_left _
++
++/-- Full-rank factorization from an actual row minor, with the original
++scalar containment and a determinant bound supplied by an integral row certificate. -/
++private lemma rpd_factorization_of_row_certificate {O I K : Type*}
++    [CommRing O] [IsDomain O] [ValuationRing O] [Fintype I] [DecidableEq I]
++    [Fintype K] [DecidableEq K] (i0 : I → K)
++    (J : Matrix K I O) (H : Matrix I K O) (a : O)
++    (hn : (H*J).det ≠ 0) (hd : (H*J).det ∣ a) :
++    ∃ (Q : Matrix K I O) (R : Matrix I K O) (d : Matrix I I O),
++      R*Q = 1 ∧ Q*d = J ∧ d.det ∣ a := by
++  classical
++  letI : Nonempty (I → K) := ⟨i0⟩
++  obtain ⟨f,hf⟩ := rpd_min_dvd (fun f : I → K ↦ (J.submatrix f id).det)
++  let d := J.submatrix f id
++  have hdiv : d.det ∣ (H*J).det := rpd_minor_dvd_det J H _ hf
++  have hdet : d.det ≠ 0 := by
++    intro hz
++    exact hn (zero_dvd_iff.mp (hz ▸ hdiv))
++  have hi : Function.Injective f := by
++    intro i j hij
++    by_contra hne
++    exact hdet (Matrix.det_zero_of_row_eq hne (by ext k; exact congrArg (fun z ↦ J z k) hij))
++  have hc (i : K) (j : I) : d.det ∣ dᵀ.cramer (J i) j := by
++    rw [Matrix.cramer_transpose_apply]
++    have he : d.updateRow j (J i) = J.submatrix (Function.update f j i) id := by
++      ext k l
++      by_cases h : k = j <;> simp [Matrix.updateRow, Function.update,d,h]
++    rw [he]
++    exact hf _
++  choose q hq using hc
++  let Q : Matrix K I O := Matrix.of q
++  let R : Matrix I K O := Matrix.of fun i j ↦ if f i = j then 1 else 0
++  have hQ (i : K) : dᵀ *ᵥ Q i = J i := by
++    have hh : d.det • Q i = dᵀ.cramer (J i) := by
++      ext j
++      exact (hq i j).symm
++    have hc' := congrArg (fun v ↦ dᵀ *ᵥ v) hh
++    rw [mulVec_smul,mulVec_cramer,det_transpose] at hc'
++    exact smul_right_injective _ hdet hc'
++  have hQd : Q*d = J := by
++    ext i j
++    have hh := congrFun (hQ i) j
++    simpa [Matrix.mul_apply,Matrix.mulVec,dotProduct,mul_comm] using hh
++  have hR (i : I) (j : I) : (R*Q) i j = Q (f i) j := by
++    simp [R,Matrix.mul_apply]
++  have hQrow (i : I) : Q (f i) = Pi.single i 1 := by
++    apply smul_right_injective _ hdet
++    change d.det • Q (f i) = d.det • Pi.single i 1
++    have hh : d.det • Q (f i) = dᵀ.cramer (J (f i)) := by ext j; exact (hq (f i) j).symm
++    rw [hh]
++    change dᵀ.cramer (d i) = _
++    rw [Matrix.cramer_transpose_row_self]
++    ext j
++    by_cases h : j=i <;> simp [Pi.single_apply,h]
++  refine ⟨Q,R,d,?_,hQd,hdiv.trans hd⟩
++  ext i j
++  rw [hR]
++  change Q (f i) j = _
++  rw [hQrow]
++  simp [Matrix.one_apply,Pi.single_apply,eq_comm]
++
++/-- Extend an independent row family in order of its actual depth.
++The selected rows of each smaller depth span precisely that filtration step. -/
++private lemma rpd_weighted_rows {F A V : Type*} [Field F] [AddCommGroup V] [Module F V]
++    (v : A → V) (t : A → ℕ) (m : ℕ) :
++    ∃ s : Set A, s ⊆ {a | t a < m} ∧ LinearIndepOn F v s ∧
++      ∀ j ≤ m, Submodule.span F (v '' (s ∩ {a | t a < j})) = Submodule.span F (v '' {a | t a < j}) := by
++  classical
++  induction m with
++  | zero =>
++    refine ⟨∅,Set.empty_subset _,?_,?_⟩
++    · exact linearIndepOn_empty F v
++    · intro j hj
++      have : j = 0 := by omega
++      subst j
++      simp
++  | succ m ih =>
++    obtain ⟨s,hs,hli,hsp⟩ := ih
++    have hsub : s ⊆ {a | t a < m+1} := fun a ha ↦ Nat.lt_succ_of_lt (hs ha)
++    let b := hli.extend hsub
++    have hbsub : b ⊆ {a | t a < m+1} := hli.extend_subset hsub
++    have hsb : s ⊆ b := hli.subset_extend hsub
++    have hbli : LinearIndepOn F v b := hli.linearIndepOn_extend hsub
++    have hbs : Submodule.span F (v '' b) = Submodule.span F (v '' {a | t a < m+1}) :=
++      hli.span_image_extend_eq_span_image hsub
++    have hss : Submodule.span F (v '' s) = Submodule.span F (v '' {a | t a < m}) := by
++      simpa only [Set.inter_eq_left.mpr hs] using hsp m le_rfl
++    refine ⟨b,hbsub,hbli,fun j hj ↦ ?_⟩
++    by_cases hjm : j ≤ m
++    · have heq : b ∩ {a | t a < j} = s ∩ {a | t a < j} := by
++        ext a
++        constructor
++        · intro ha
++          refine ⟨?_,ha.2⟩
++          by_contra hna
++          apply hbli.notMem_span ha.1
++          have hmem : v a ∈ Submodule.span F (v '' s) := by
++            rw [hss]
++            exact Submodule.subset_span ⟨a,lt_of_lt_of_le ha.2 hjm,rfl⟩
++          exact (Submodule.span_mono (Set.image_mono (show s ⊆ b \ {a} from
++            fun z hz ↦ ⟨hsb hz,by simpa using fun h : z=a ↦ hna (h ▸ hz)⟩))) hmem
++        · exact fun ha ↦ ⟨hsb ha.1,ha.2⟩
++      rw [heq,hsp j hjm]
++    · have hj' : j=m+1 := by omega
++      subst j
++      simpa only [Set.inter_eq_left.mpr hbsub] using hbs
++
++/-- Complete the column span to the required rank using integral coordinate
++columns. The full-rank factorization is then obtained by the same minor proof. -/
++private lemma rpd_augment_factorization {O I K : Type*}
++    [CommRing O] [IsDomain O] [ValuationRing O]
++    [Fintype I] [DecidableEq I] [Fintype K] [DecidableEq K]
++    (ι : I ↪ K) (J : Matrix K I O) :
++    ∃ (Q : Matrix K I O) (R : Matrix I K O) (d : Matrix I I O),
++      R * Q = 1 ∧ Q * d = J := by
++  classical
++  let F := FractionRing O
++  let f : O →+* F := algebraMap O F
++  have hf : Injective f := IsFractionRing.injective O F
++  let v : I ⊕ K → K → O := Sum.elim J.col (fun i ↦ Pi.single i 1)
++  let vf (i : I ⊕ K) : K → F := fun j ↦ f (v i j)
++  let t : I ⊕ K → ℕ := Sum.elim (fun _ ↦ 0) (fun _ ↦ 1)
++  obtain ⟨s,hs,hli,hspan⟩ := rpd_weighted_rows (F:=F) vf t 2
++  have hfull : Submodule.span F (vf '' {a | t a < 2}) = ⊤ := by
++    apply top_unique
++    rw [← (Pi.basisFun F K).span_eq]
++    apply Submodule.span_mono
++    rintro _ ⟨i,rfl⟩
++    refine ⟨Sum.inr i,by simp [t],?_⟩
++    ext j
++    by_cases h : j=i <;> simp [vf,v,Pi.basisFun_apply,Pi.single_apply,h,eq_comm]
++  let S := s.toFinset
++  let S0 := S.filter (fun a ↦ t a < 1)
++  have hS0 : S0 ⊆ S := filter_subset _ _
++  have hS0card : #S0 ≤ Fintype.card I := by
++    have hh : S0 ⊆ (univ : Finset I).image (Sum.inl : I → I ⊕ K) := by
++      intro a ha
++      cases a with
++      | inl i => exact mem_image.mpr ⟨i,mem_univ _,rfl⟩
++      | inr i => have := (mem_filter.mp ha).2; simp [t] at this
++    exact (card_le_card hh).trans (by rw [card_image_of_injective _ Sum.inl_injective,card_univ])
++  have hScard : #S = Fintype.card K := by
++    have hcard : Fintype.card s = Fintype.card K := by
++      rw [← finrank_span_eq_card hli]
++      have heq : Set.range (fun a : s ↦ vf a) = vf '' s := by ext; simp
++      rw [heq, ← Set.inter_eq_left.mpr hs, hspan 2 le_rfl,hfull,finrank_top,Module.finrank_fintype_fun_eq_card]
++    simpa [S] using hcard
++  obtain ⟨B,h0B,hBS,hBcard⟩ := exists_subsuperset_card_eq hS0 hS0card
++    (by rw [hScard]; exact Fintype.card_le_of_injective ι ι.injective)
++  let e : I ≃ B := Fintype.equivOfCardEq (by simpa using hBcard.symm)
++  let P : Matrix K I O := Matrix.of fun i j ↦ v (e j).val i
++  let Pf : Matrix K I F := P.map f
++  have hPli : LinearIndependent F Pf.col := by
++    let j : B → s := fun b ↦ ⟨b.val, by simpa [S] using hBS b.prop⟩
++    have hj : Injective j := fun a b h ↦ Subtype.ext (congrArg (fun z : s ↦ z.val) h)
++    exact hli.comp (j ∘ e) (hj.comp e.injective)
++  have hspanJ (i : I) : (J.map f).col i ∈ Pf.mulVecLin.range := by
++    rw [range_mulVecLin]
++    have hmem : vf (Sum.inl i) ∈ Submodule.span F (vf '' {a | t a < 1}) :=
++      Submodule.subset_span ⟨Sum.inl i,by simp [t],rfl⟩
++    rw [← hspan 1 (by decide)] at hmem
++    apply (Submodule.span_mono ?_) hmem
++    rintro _ ⟨a,ha,rfl⟩
++    have haB : a ∈ B := h0B (mem_filter.mpr ⟨by simpa [S] using ha.1,ha.2⟩)
++    refine ⟨e.symm ⟨a,haB⟩,?_⟩
++    change vf (e (e.symm ⟨a,haB⟩)).val = vf a
++    simp
++  have hsurj : Surjective Pf.vecMul :=
++    Matrix.vecMul_surjective_iff_rank_eq_card.mpr (by rw [rank_eq_finrank_span_cols,finrank_span_eq_card hPli])
++  choose h hh using (fun i : I ↦ hsurj (Pi.single i (1:F)))
++  let H : Matrix I K F := Matrix.of h
++  have hHP : H*Pf = 1 := by
++    ext i j
++    have he := congrFun (hh i) j
++    simpa [H,Matrix.mul_apply,vecMul,dotProduct,Matrix.one_apply,Pi.single_apply,eq_comm] using he
++  letI : Nonempty (I → K) := ⟨ι⟩
++  obtain ⟨b,hb⟩ := rpd_min_dvd (fun b : I → K ↦ (P.submatrix b id).det)
++  let d0 := P.submatrix b id
++  have hn : d0.det ≠ 0 := by
++    intro hz
++    have hzero (a : I → K) : (P.submatrix a id).det = 0 := zero_dvd_iff.mp (hz ▸ hb a)
++    have hzeroF (a : I → K) : (0:F) ∣ (Pf.submatrix a id).det := by
++      change 0 ∣ (f.mapMatrix (P.submatrix a id)).det
++      rw [← f.map_det,hzero a,map_zero]
++    have h := rpd_minor_dvd_det Pf H 0 hzeroF
++    rw [hHP,det_one] at h
++    exact zero_ne_one (zero_dvd_iff.mp h).symm
++  let H0 : Matrix I K O := Matrix.of fun i j ↦ if b i=j then 1 else 0
++  have hH0 : H0*P=d0 := by ext i j; simp [H0,d0,Matrix.mul_apply]
++  obtain ⟨Q,R,d,hR,hQd,_⟩ := rpd_factorization_of_row_certificate ι P H0 d0.det
++    (hH0.symm ▸ hn) (hH0.symm ▸ dvd_rfl)
++  let Qf := Q.map f
++  let Rf := R.map f
++  let df := d.map f
++  have hRf : Rf*Qf=1 := by
++    rw [← Matrix.map_mul,hR]; simp [Rf,Qf]
++  have hPf : Qf*df=Pf := by
++    rw [← Matrix.map_mul,hQd]
++  have hfix (j : I) : (Qf*Rf) *ᵥ (J.map f).col j = (J.map f).col j := by
++    obtain ⟨z,hz⟩ := hspanJ j
++    change Pf *ᵥ z = _ at hz
++    rw [← hz,← hPf,mulVec_mulVec,Matrix.mul_assoc Qf Rf (Qf*df),← Matrix.mul_assoc Rf Qf df,hRf,one_mul]
++  have hfixMat : (Qf*Rf)*(J.map f) = J.map f := by
++    ext i j
++    exact congrFun (by rw [Matrix.col_mul_eq_mulVec_col]; exact hfix j :
++      ((Qf*Rf)*(J.map f)).col j = (J.map f).col j) i
++  refine ⟨Q,R,R*J,hR,?_⟩
++  ext i j
++  apply hf
++  have hm : (Q*(R*J)).map f = J.map f := by
++    rw [Matrix.map_mul,Matrix.map_mul,← Matrix.mul_assoc]
++    exact hfixMat
++  exact congrFun (congrFun hm i) j
+ 
+ /-- Vectors with dual rows are independent modulo the maximal ideal. Let the columns `j ∈ s` of `Q`
+ have dual rows in `R`, that is, column `j` of `R * Q` is the `j`-th unit vector. Suppose that for
+@@ -594,6 +851,179 @@
+   rw [← h_diag]
+   exact dvd_sum fun j _ ↦ (h_col j).mul_left _
+ 
++/-- The nondegenerate branch of the exact endpoint proof.
++The characteristic-p branch still needs a rank-deficient augmentation. -/
++private lemma rpd_origin_nonzero [Fintype E] [DecidableEq E] {r : ℕ} {src : E → X}
++    {g : E → GL (Fin k) W} [IsDomain O] [ValuationRing O]
++    (h_surj : Surjective fun e : E ↦ ((src e, ↑(g e)⁻¹) : X × ParahoricCosets W k r))
++    {x : ℕ} (h_depth : ∀ β : Exponents N k n, T.depth k n r β ≤ x)
++    (hw : T.sqrtPrime ^ (Fintype.card X * ∑ δ ∈ range x,
++        finrank (ResidueField O) ((T.map (residue O)).deepForms k n r (δ + 1))) ≠ 0) :
++    ∃ (Q : Matrix (E × Exponents N k n) (X × Exponents N k n) O)
++      (R : Matrix (X × Exponents N k n) (E × Exponents N k n) O)
++      (d : Matrix (X × Exponents N k n) (X × Exponents N k n) O),
++      (∀ φ : X × Exponents N k n → O, Q *ᵥ φ ∈ T.originFunctions n r src g) ∧
++      R * Q = 1 ∧ Q * d = T.edgeRestriction n r src g ∧
++      d.det ∣ T.sqrtPrime ^ (Fintype.card X * ∑ δ ∈ range x,
++        finrank (ResidueField O) ((T.map (residue O)).deepForms k n r (δ + 1))) := by
++  classical
++  let F := ResidueField O
++  let I := X × Exponents N k n
++  let K := E × Exponents N k n
++  let A := X × GL (Fin k) W × Exponents N k n
++  let J : Matrix K I O := T.edgeRestriction n r src g
++  let row (a : A) (i : I) : O :=
++    if a.1 = i.1 then T.letterRep n a.2.1 a.2.2 i.2 else 0
++  let v (a : A) (i : I) : F := residue O (row a i)
++  let t (a : A) : ℕ := T.depth k n r a.2.2
++  obtain ⟨s,hs,hli,hspan⟩ := rpd_weighted_rows (F:=F) v t (x+1)
++  have hfull : Submodule.span F (v '' {a | t a < x+1}) = ⊤ := by
++    apply top_unique
++    rw [← (Pi.basisFun F I).span_eq]
++    apply Submodule.span_mono
++    rintro _ ⟨⟨y,β⟩,rfl⟩
++    refine ⟨(y,1,β),Nat.lt_succ_of_le (h_depth β),?_⟩
++    ext ⟨z,γ⟩
++    by_cases h : y=z <;> by_cases h' : β=γ <;> simp [v,row,Pi.basisFun_apply,Matrix.one_apply,Pi.single_apply,Prod.mk.injEq,h,h',eq_comm] <;> aesop
++  letI : Finite s := hli.finite
++  letI : Fintype s := Fintype.ofFinite s
++  have hcard : Fintype.card s = Fintype.card I := by
++    rw [← finrank_span_eq_card hli]
++    have heq : Set.range (fun a : s ↦ v a) = v '' s := by ext; simp
++    rw [heq, ← Set.inter_eq_left.mpr hs, hspan (x+1) le_rfl,hfull,finrank_top,Module.finrank_fintype_fun_eq_card]
++  let e : I ≃ s := Fintype.equivOfCardEq hcard.symm
++  let U : Matrix I I O := Matrix.of fun i ↦ row (e i).val
++  let q (i : I) : ℕ := t (e i).val
++  have hq (i : I) : q i ≤ x := h_depth _
++  have hUli : LinearIndependent F (fun i : I ↦ v (e i).val) := hli.comp e e.injective
++  have hUunit : IsUnit U.det := by
++    apply (residue_ne_zero_iff_isUnit _).mp
++    rw [RingHom.map_det]
++    apply Matrix.nonsingular_iff_det_ne_zero.mp
++    exact Matrix.Nonsingular.of_linearIndependent_row hUli
++  have hrow (a : A) : ∃ c : K → O, c ᵥ* J = T.sqrtPrime ^ t a • row a := by
++    obtain ⟨ed,he,he'⟩ : ∃ ed : E, src ed = a.1 ∧ g ed * a.2.1⁻¹ ∈ parahoric W (twoBlock k r) := by
++      simpa [QuotientGroup.eq] using h_surj (a.1,↑a.2.1⁻¹)
++    have hu : a.2.1 * (g ed)⁻¹ ∈ parahoric W (twoBlock k r) := by simpa using inv_mem he'
++    obtain ⟨M,hM⟩ := T.exists_depthScaling_mul_letterRep_eq (n:=n) hu
++    have hh : T.depthScaling k n r * T.letterRep n a.2.1 =
++        M * (T.depthScaling k n r * T.letterRep n (g ed)) := by
++      rw [← Matrix.mul_assoc,← hM,Matrix.mul_assoc,← map_mul,inv_mul_cancel_right]
++    refine ⟨fun i ↦ if i.1=ed then M a.2.2 i.2 else 0,?_⟩
++    ext ⟨z,β⟩
++    change (∑ i : E × Exponents N k n, (if i.1=ed then M a.2.2 i.2 else 0)* J i (z,β)) =
++      T.sqrtPrime ^ t a * row a (z,β)
++    rw [Fintype.sum_prod_type, Finset.sum_eq_single ed]
++    · by_cases hz : a.1=z
++      · simp only [if_pos rfl, J, edgeRestriction, Matrix.of_apply, he,hz,if_pos, row,t]
++        have hh' : (M * (T.depthScaling k n r * T.letterRep n (g ed))) a.2.2 β =
++            T.sqrtPrime ^ T.depth k n r a.2.2 * T.letterRep n a.2.1 a.2.2 β := by
++          rw [← hh]
++          simp [depthScaling,diagonal_mul]
++        simpa only [Matrix.mul_apply] using hh'
++      · simp [J,edgeRestriction,row,t,he,hz]
++    · intro ed' _ hne
++      simp [hne]
++    · simp
++  choose c hc using hrow
++  let H : Matrix I K O := Matrix.of fun i ↦ c (e i).val
++  have hHJ : H*J = diagonal (fun i ↦ T.sqrtPrime ^ q i) * U := by
++    ext i j
++    have hh := congrFun (hc (e i).val) j
++    rw [diagonal_mul]
++    simpa [H,U,q,Matrix.mul_apply,vecMul,dotProduct] using hh
++  have hdet : (H*J).det = T.sqrtPrime ^ (∑ i, q i) * U.det := by
++    rw [hHJ,det_mul,det_diagonal,← Finset.prod_pow_eq_pow_sum]
++  have hcount (δ : ℕ) (hδ : δ<x) :
++      #{i : I | δ < q i} ≤ Fintype.card X *
++        finrank F ((T.map (residue O)).deepForms k n r (δ+1)) := by
++    let Bδ := {i : I // q i ≤ δ}
++    let M : Matrix Bδ I F := Matrix.of fun i ↦ v (e i.val).val
++    have hmli : LinearIndependent F M.row := hUli.comp Subtype.val Subtype.val_injective
++    have hMspan : Submodule.span F (Set.range M.row) =
++        Submodule.span F (v '' {a | t a < δ+1}) := by
++      have hh : Set.range M.row = v '' (s ∩ {a | t a < δ+1}) := by
++        ext f
++        constructor
++        · rintro ⟨i,rfl⟩
++          exact ⟨(e i.val).val,⟨(e i.val).prop,Nat.lt_succ_of_le i.prop⟩,rfl⟩
++        · rintro ⟨a,ha,rfl⟩
++          let i : I := e.symm ⟨a,ha.1⟩
++          have hi : q i ≤ δ := by simpa [q,i] using Nat.le_of_lt_succ ha.2
++          exact ⟨⟨i,hi⟩,by change v (e i).val = v a; simp [i]⟩
++      rw [hh,hspan (δ+1) (by omega)]
++    have hkernel (z : M.mulVecLin.ker) (y : X) :
++        (fun β ↦ z.val (y,β)) ∈ (T.map (residue O)).deepForms k n r (δ+1) := by
++      intro γ _ β hβ
++      let L : (I → F) →ₗ[F] F := {
++        toFun := fun a ↦ dotProduct a z.val
++        map_add' := by intro a b; simp [dotProduct,add_mul,sum_add_distrib]
++        map_smul' := by intro a b; change (∑ i, (a*b i)*z.val i) = a*∑ i,b i*z.val i; rw [Finset.mul_sum]; simp only [mul_assoc] }
++      have hker : Submodule.span F (Set.range M.row) ≤ L.ker := by
++        apply Submodule.span_le.mpr
++        rintro _ ⟨i,rfl⟩
++        change (M *ᵥ z.val) i = 0
++        exact congrFun z.prop i
++      have hv : v (y,γ,β) ∈ L.ker := by
++        apply hker
++        rw [hMspan]
++        exact Submodule.subset_span ⟨(y,γ,β),by exact hβ,rfl⟩
++      change dotProduct (v (y,γ,β)) z.val = 0 at hv
++      change (∑ i : X × Exponents N k n, residue O (if y=i.1 then T.letterRep n γ β i.2 else 0)*z.val i) = 0 at hv
++      rw [Fintype.sum_prod_type,Finset.sum_eq_single y] at hv
++      · simpa [letterRep_map,Matrix.mulVec,dotProduct,Submodule.mem_bot] using hv
++      · intro y' _ hne; simp [ne_comm.mp hne]
++      · simp
++    let f : M.mulVecLin.ker →ₗ[F] (X → (T.map (residue O)).deepForms k n r (δ+1)) :=
++      { toFun := fun z y ↦ ⟨fun β ↦ z.val (y,β),hkernel z y⟩
++        map_add' := by intro a b; ext y β; rfl
++        map_smul' := by intro a b; ext y β; rfl }
++    have hfi : Injective f := by
++      intro a b hab
++      apply Subtype.ext
++      funext ⟨y,β⟩
++      exact congrArg (fun z : X → (T.map (residue O)).deepForms k n r (δ+1) ↦ (z y).val β) hab
++    have hk := LinearMap.finrank_le_finrank_of_injective hfi
++    rw [finrank_pi_fintype] at hk
++    simp only [sum_const,card_univ,nsmul_eq_mul,Nat.cast_id] at hk
++    change finrank F M.mulVecLin.ker ≤ Fintype.card X * finrank F ((T.map (residue O)).deepForms k n r (δ+1)) at hk
++    have hr := LinearMap.finrank_range_add_finrank_ker M.mulVecLin
++    rw [range_mulVecLin,← rank_eq_finrank_span_cols,hmli.rank_matrix,Module.finrank_fintype_fun_eq_card] at hr
++    have hcc : Fintype.card Bδ + #{i : I | δ < q i} = Fintype.card I := by
++      rw [Fintype.card_subtype]
++      simpa only [not_le,card_univ] using
++        (Finset.card_filter_add_card_filter_not (s:=(univ : Finset I)) (fun i ↦ q i ≤ δ))
++    omega
++  have hsum : ∑ i, q i ≤ Fintype.card X * ∑ δ ∈ range x,
++        finrank F ((T.map (residue O)).deepForms k n r (δ+1)) := by
++    have he (i : I) : ∑ δ ∈ range x, (if δ < q i then 1 else 0 : ℕ) = q i := by
++      rw [sum_boole]
++      have hf : (range x).filter (fun δ ↦ δ < q i) = range (q i) := by
++        ext δ
++        simp only [mem_filter,mem_range]
++        have := hq i
++        omega
++      rw [hf,Finset.card_range]
++      simp
++    calc ∑ i, q i = ∑ i : I, ∑ δ ∈ range x, (if δ < q i then 1 else 0 : ℕ) :=
++          sum_congr rfl fun i _ ↦ (he i).symm
++      _ = ∑ δ ∈ range x, #{i : I | δ < q i} := by rw [sum_comm]; simp [sum_boole]
++      _ ≤ _ := by rw [mul_sum]; exact sum_le_sum fun δ hδ ↦ hcount δ (mem_range.mp hδ)
++  let L := Fintype.card X * ∑ δ ∈ range x, finrank F ((T.map (residue O)).deepForms k n r (δ+1))
++  have hdvd : (H*J).det ∣ T.sqrtPrime ^ L := by
++    rw [hdet]
++    exact (hUunit.mul_right_dvd.mpr (pow_dvd_pow T.sqrtPrime hsum))
++  let i0 : I → K := fun i ↦ (Classical.choose (h_surj (i.1,↑(1 : GL (Fin k) W))),i.2)
++  obtain ⟨Q,R,d,hR,hQd,hd⟩ := rpd_factorization_of_row_certificate i0 J H (T.sqrtPrime^L)
++    (by intro hz; exact hw (zero_dvd_iff.mp (hz ▸ hdvd))) hdvd
++  refine ⟨Q,R,d,fun φ ↦ ?_,hR,hQd,hd⟩
++  obtain ⟨a,ha⟩ := hd
++  refine ⟨L,a • (d.adjugate *ᵥ φ),?_⟩
++  change T.sqrtPrime^L • (Q *ᵥ φ) = J *ᵥ (a • (d.adjugate *ᵥ φ))
++  have hdd : d *ᵥ (d.adjugate *ᵥ φ) = d.det • φ := by
++    rw [mulVec_mulVec φ d d.adjugate,mul_adjugate,smul_mulVec,one_mulVec]
++  rw [← hQd,mulVec_smul,← mulVec_mulVec,hdd,mulVec_smul,← mul_smul,ha,mul_comm]
++
+ /-- The integral functions on origins have small colength in the functions on edges that depend only
+ on the origin. Here `O` is a valuation domain and `T` is a Frobenius cycle from the local ring `W`
+ to `O`. `w = T.sqrtPrime` squares to the prime `T.p`. The edge `e : E` has the origin `src e : X`
+@@ -622,50 +1052,21 @@
+       d.det ∣ T.sqrtPrime ^ (Fintype.card X * ∑ δ ∈ range x,
+         finrank (ResidueField O) ((T.map (residue O)).deepForms k n r (δ + 1))) := by
+   classical
+-  -- Elementary divisors: `J * P⁻¹ = Q * diagonal t` for the inclusion `J`.
+-  set J : Matrix (E × Exponents N k n) (X × Exponents N k n) O := T.edgeRestriction n r src g
+-  let ι : X × Exponents N k n ↪ E × Exponents N k n :=
+-    .ofSurjective _ ((Prod.fst_surjective.comp h_surj).prodMap surjective_id)
+-  obtain ⟨Q, R, P, t, hRQ : R * Q = 1, hJP : J * P⁻¹.val = Q * diagonal t⟩ :=
+-    exists_mul_inv_eq_mul_diagonal ι J
+-  -- So `t i` divides the normalized coefficients of all translates of column `i` of `P⁻¹`.
+-  have ht_dvd (i : X × Exponents N k n) (y : X) (γ : GL (Fin k) W) (β : Exponents N k n) :
+-      t i ∣ T.sqrtPrime ^ T.depth k n r β * (T.letterRep n γ *ᵥ fun α ↦ P⁻¹.val (y, α) i) β := by
+-    rw [← depthScaling_mulVec_apply]
+-    refine T.dvd_depthScaling_mulVec_of_dvd_edgeRestriction (φ := P⁻¹.val.col i) h_surj
+-      (fun e ↦ ?_) y γ β
+-    change t i ∣ (J * P⁻¹.val) e i
+-    simp [hJP, -coe_units_inv]
+-  -- With `γ = 1`, it divides `w ^ x` times a column of an invertible matrix, hence `w ^ x`.
+-  have ht_pow (i : X × Exponents N k n) : t i ∣ T.sqrtPrime ^ x := by
+-    refine dvd_of_forall_dvd_mul_inv_apply P (i := i) fun ⟨y, β⟩ ↦ ?_
+-    have h_mul : t i ∣ T.sqrtPrime ^ T.depth k n r β * P⁻¹.val (y, β) i := by
+-      simpa using ht_dvd i y 1 β
+-    exact h_mul.trans (mul_dvd_mul_right (pow_dvd_pow T.sqrtPrime (h_depth β)) _)
+-  refine ⟨Q, R, diagonal t * P.val, fun φ ↦ ?_, hRQ, ?_, ?_⟩
+-  · -- With `w ^ x = t i * t' i`, the vector `w ^ x • Q φ` is a value of `J`.
+-    choose t' ht' using (ht_pow : ∀ i : X × Exponents N k n, ∃ c : O, T.sqrtPrime ^ x = t i * c)
+-    have h_scalar : diagonal t *ᵥ diagonal t' *ᵥ φ = T.sqrtPrime ^ x • φ :=
+-      funext fun i ↦ by simp [mulVec_diagonal, ← mul_assoc, ← ht']
+-    exact ⟨x, P⁻¹.val *ᵥ diagonal t' *ᵥ φ,
+-      by rw [mulVec_mulVec, hJP, ← mulVec_mulVec, h_scalar, mulVec_smul]⟩
+-  · rw [← Matrix.mul_assoc, ← hJP, Matrix.mul_assoc, P.inv_mul, Matrix.mul_one]
+-  -- If `t j` does not divide `w ^ δ`, column `j` has only depths above `δ` modulo `𝔪_O`.
+-  have h_deep (δ : ℕ) (j : X × Exponents N k n) (hj : ¬t j ∣ T.sqrtPrime ^ δ) (y : X) :
+-      (fun α ↦ P⁻¹.val (y, α) j) ∈
+-        T.translatesIn n 0 (maximalIdeal O) {β | T.depth k n r β < δ + 1} := by
+-    intro γ _ β hβ
+-    refine (mem_maximalIdeal _).2 fun h_unit ↦ hj ?_
+-    exact (h_unit.dvd_mul_right.1 (ht_dvd j y γ β)).trans
+-      (pow_dvd_pow T.sqrtPrime (Nat.le_of_lt_succ hβ))
+-  -- The columns of `P⁻¹` are independent modulo `𝔪_O`, which bounds the number of these `j`.
+-  have h_card (δ : ℕ) : #{i : X × Exponents N k n | ¬t i ∣ T.sqrtPrime ^ δ} ≤ Fintype.card X *
+-      finrank (ResidueField O) ((T.map (residue O)).deepForms k n r (δ + 1)) :=
+-    card_le_mul_finrank_of_dual_rows P⁻¹.val P.val (fun j _ i ↦ by rw [P.mul_inv, one_apply])
+-      fun j hj y ↦ T.residue_mem_translatesIn (h_deep δ j (mem_filter.1 hj).2 y)
+-  rw [det_mul, det_diagonal, (isUnits_det_units P).mul_right_dvd, mul_sum]
+-  exact (prod_dvd_pow_sum_card ht_pow).trans
+-    (pow_dvd_pow T.sqrtPrime (sum_le_sum fun δ _ ↦ h_card δ))
++  let L := Fintype.card X * ∑ δ ∈ range x,
++        finrank (ResidueField O) ((T.map (residue O)).deepForms k n r (δ + 1))
++  by_cases hw : T.sqrtPrime ^ L = 0
++  · have hw0 : T.sqrtPrime = 0 := by
++      by_contra hn
++      exact pow_ne_zero _ hn hw
++    let ι : X × Exponents N k n ↪ E × Exponents N k n :=
++      .ofSurjective _ ((Prod.fst_surjective.comp h_surj).prodMap surjective_id)
++    obtain ⟨Q,R,d,hR,hQd⟩ := rpd_augment_factorization ι (T.edgeRestriction n r src g)
++    refine ⟨Q,R,d,fun φ ↦ ?_,hR,hQd,?_⟩
++    · exact ⟨1,0,by simp [hw0]⟩
++    · change d.det ∣ T.sqrtPrime ^ L
++      rw [hw]
++      exact dvd_zero _
++  · exact T.rpd_origin_nonzero h_surj h_depth hw
+ 
+ /-- Let the edge `e : E` have the origin `src e : X` and a change of basis `g e ∈ GL_k(W)`. Let
+ `T.edgeRestriction n r src g` be the matrix that sends a function `φ` on origins to

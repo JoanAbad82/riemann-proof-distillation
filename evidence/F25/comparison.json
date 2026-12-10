@@ -1,0 +1,104 @@
+{
+  "scope": "relative cached-dependency baseline; not independent clean rebuild",
+  "original_declarations": 219982,
+  "variant_declarations": 220349,
+  "common_declaration_names": 219852,
+  "original_only_names": 130,
+  "variant_only_names": 497,
+  "original_project_oleans": {
+    "modules": 803,
+    "bytes": 2364532440
+  },
+  "variant_project_oleans": {
+    "modules": 851,
+    "bytes": 2386206232
+  },
+  "original_Main_bytes": 9800,
+  "variant_Main_bytes": 9800,
+  "local_proof_metrics": [
+    {
+      "arm": "original",
+      "kind": "Middle",
+      "closure": 30075,
+      "local_decls": 9,
+      "local_theorems": 8,
+      "root_nodes": 612032,
+      "local_nodes": 1225341,
+      "kernel_ms": [
+        90.821142,
+        89.354319,
+        89.651337
+      ],
+      "kernel_median_ms": 89.651337
+    },
+    {
+      "arm": "variant",
+      "kind": "Middle",
+      "closure": 26117,
+      "local_decls": 6,
+      "local_theorems": 5,
+      "root_nodes": 1036619,
+      "local_nodes": 1935738,
+      "kernel_ms": [
+        121.890422,
+        115.216699,
+        113.813825
+      ],
+      "kernel_median_ms": 115.216699
+    },
+    {
+      "arm": "original",
+      "kind": "Edges",
+      "closure": 27430,
+      "local_decls": 35,
+      "local_theorems": 30,
+      "root_nodes": 749697,
+      "local_nodes": 2519374,
+      "kernel_ms": [
+        97.916224,
+        96.345277,
+        93.592984
+      ],
+      "kernel_median_ms": 96.345277
+    },
+    {
+      "arm": "variant",
+      "kind": "Edges",
+      "closure": 32651,
+      "local_decls": 37,
+      "local_theorems": 32,
+      "root_nodes": 131649,
+      "local_nodes": 170171329,
+      "kernel_ms": [
+        223.45886,
+        220.591825,
+        219.594657
+      ],
+      "kernel_median_ms": 220.591825
+    }
+  ],
+  "final_root_metrics": [
+    {
+      "arm": "baseline",
+      "root_kernel_ms": [
+        0.442666,
+        0.269528,
+        0.241618
+      ],
+      "median_root_kernel_ms": 0.269528,
+      "traversal_s": 28.318344121
+    },
+    {
+      "arm": "final-variant",
+      "root_kernel_ms": [
+        0.560776,
+        0.260436,
+        0.253489
+      ],
+      "median_root_kernel_ms": 0.260436,
+      "traversal_s": 25.131897377
+    }
+  ],
+  "full_source_build_time_comparable": false,
+  "full_recursive_kernel_time_comparable": false
+}

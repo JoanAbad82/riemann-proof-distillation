@@ -1,0 +1,27 @@
+TYPE ∀ {O : Type u_1} {X : Type u_2} {I : Type u_3} {E : Type u_4} [inst : CommRing O] [inst_1 : IsDomain O]
+  [inst_2 : ValuationRing O] [inst_3 : Fintype E] [inst_4 : DecidableEq E] [inst_5 : Fintype X] [inst_6 : Fintype I]
+  [DecidableEq X] [DecidableEq I] {Q B : Matrix (X × I) E O} {R A : Matrix E (X × I) O} {a u w : O}
+  {C : Submodule O (I → O)} {S : Submodule (IsLocalRing.ResidueField O) (I → IsLocalRing.ResidueField O)},
+  R * Q = 1 →
+    w ∈ IsLocalRing.maximalIdeal O →
+      a * w ∣ u →
+        (∀ (i j : E), u ∣ (A * B - a • 1) i j) →
+          Q.mulVecLin.range ≤ New.valuedIn X C →
+            B.mulVecLin.range ≤ New.valuedIn X C →
+              (∀ (h : I → O), u • h ∈ C → (fun i => (IsLocalRing.residue O) (h i)) ∈ S) →
+                ∃ s,
+                  Fintype.card E + s.card ≤ Fintype.card X * Module.finrank (IsLocalRing.ResidueField O) ↥S ∧
+                    a • ⊤ ≤ (A * Q).mulVecLin.range ⊔ Submodule.span O ↑s
+PROOF_METRICS root=New.exists_finset_card_le_smul_top_le_sup_span closure=26117 local_decls=6 local_theorems=5 root_nodes=1036619 local_nodes=1935738 axioms=[propext,
+ Classical.choice,
+ Quot.sound]
+KERNEL_GROUP trial=1 ns=121890422 checked=5
+KERNEL_GROUP trial=2 ns=115216699 checked=5
+KERNEL_GROUP trial=3 ns=113813825 checked=5
+METRICS_PASS
+<workspace>/F25-efficiency-comparison-01/MiddleMetrics.lean:18:6: warning: Variable name `names` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _names
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

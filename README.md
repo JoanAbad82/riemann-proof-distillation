@@ -1,36 +1,55 @@
 # Riemann Proof Distillation
 
-**R01 — preliminary research notes, 2026-12-07.**
+**Research snapshot F23–F25 | 10 December 2026**
 
-Independent, AI-assisted research into conceptual simplification of the announced Alpöge–Claude proof of the Riemann hypothesis. This is not a new proof, an independent certification of the upstream proof, or a claim of originality. No Lean compilation or independent formal verification has been performed by this project.
+AI-assisted research into the mathematical structure of the announced Alpöge–Claude proof of the Riemann hypothesis, using the readable Lean development at the pinned upstream revision. Our objective is to identify which constructions are necessary and which can be replaced by more direct arguments.
 
-## Mathematical map
+> This is a derivative research artifact, not a new independent proof of RH or GRH, a claim of priority, or a statement of mathematical community acceptance. The reported formal checks are local and reuse compiled dependencies. Independent clean-source reproduction and external mathematical review remain outstanding.
 
-Let d be the target dimension, n the number of independent selected forms, h the main amount, m the lift-chain length, r the total remainder, E = f a (log b)^4, c a logarithmic squared Gram determinant bound, and delta an index bound.
+## Main result
 
-- A: short integral source forms and controlled index (span_short_integralRamified_eq_top, indexLe_normalizedPoincare).
-- B: enough translates to span almost all of the target (enough_forms).
-- C: lower bound via twisted lattices, auxiliary forms, determinant ratios and arithmetic heights (integral_forms_long).
-- Comparison: star_inequality bounds m r by f a (log b)^5 using parameter estimates.
-- Analytic reduction: OneSidedBound connects the arithmetic bound to exclusion of zeros right of the critical line; classical RH is the trivial-character case.
+F23 integrates alternative arguments into the existing proof chain, retaining the original statements and numerical bounds. In the recorded Lean environment, all five final RH/GRH declarations were accepted. An audit of their combined proof/type dependency closure found exactly the standard axioms `propext`, `Classical.choice`, and `Quot.sound`, with no reachable `sorryAx`. Each final declaration reaches our alternative main inequality, `New.Data.rpd_star_inequality`, without reaching the original `New.star_inequality`.
 
-A and B supply c <= n(h - m r + E). C supplies d(h - 3E) <= c + 2 delta. Thus n m r <= (n-d)h + (3d+n)E + 2 delta. For h >= 0, E >= 0, delta >= 0 and d/2 <= n <= d with d > 0, m r <= 7E + 4 delta/d. The final bound uses additional upstream parameter estimates. This is a restatement of the existing comparison, not a new proof.
+The mathematical contribution is scoped: a direct rational normalization and selected-image index argument; a spectral contraction-based selection of independent forms; a restricted index interface for the determinant comparison; and two arithmetic replacements using truncated pivots and maximal minors. Six original auxiliary edge lemmas are absent from the final closure. The original theta-lift chain, seesaw, substantial arithmetic and analytic machinery, and some uses of Hermite, Smith and Nakayama remain.
 
-## RPD-H001 — open research question
+Read the [technical report](docs/TECHNICAL_REPORT.md) for precise statements, constructions and limitations.
 
-The weaker interface c + 2 delta >= n h - 3d E suffices for the same relaxed comparison. Could an independent arithmetic proof of this weaker statement avoid or reduce completion to a full basis? This is a question, not an established simplification. Original C assumes n >= (1 - 4/b^2)d; we do not assume that this hypothesis can be removed.
+## Evaluation: F25
 
-Initial dependency targets: exists_span_isAuxiliaryForm_eq_top, exists_hasSmallRatios_heightLe_liftDeterminant_div, heightLe_chainDeterminant_one_div, TwistedLattice.covolume_add_index_nonneg.
+The relative baseline uses the same pinned upstream revision, toolchain, five final roots and shared cached dependencies. It rebuilds the affected original modules in isolation. It is not a clean independent reconstruction of the entire proof.
 
-## References and related work
+| Metric | Original baseline | F23 variant |
+|---|---:|---:|
+| Reachable declaration names (union of five roots) | 219,982 | 220,349 |
+| Original-only / variant-only names | 130 | 497 |
+| Project modules imported | 803 | 851 |
+| Project main .olean bytes (excluding sidecars) | 2,364,532,440 | 2,386,206,232 |
+| F17 warm compilation, seconds | 5.65 | 7.14 |
+| F18 warm compilation, seconds | 10.54 | 16.87 |
 
-- Levent Alpöge and Claude, announced proof; shortened formal development by Luke Sernau and collaborators: [guide](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md), [index](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md).
-- [LongForms.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean), [TwistedLattice.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/TwistedLattice.lean), [MainInequality.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean), [ShortAndEnough.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean).
-- Michael O. Rubinstein, [An Outline of the Shortened Proof of the Riemann Hypothesis](https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf), v1.5.7, 29 November 2026, sections 9–10 and 14 (mutable URL).
-- [Lean community development](https://github.com/leanprover-community/riemann-hypothesis), [Jimmie Adriazola's reconstruction](https://github.com/jimjamzola/RH-Alpoge-Reconstruction), [RH Lean Roadmap](https://rh-lean-roadmap.github.io/rh-lean-roadmap/).
+F17 reduces its local theorem's reachable declaration count from 30,075 to 26,117, but local kernel replay is slower. F18 increases its local closure and measured checking cost. The global closure grows by 367 names (+0.1668%). These results support structural replaceability, **not** global simplification or computational acceleration. No comparison of whole-proof clean build time or recursive kernel checking time is claimed.
 
-We aim to complement, not duplicate, existing exposition and formal refactoring. Priority is a demonstrably sufficient, mathematically simpler replacement for a particular lemma; line count is not a primary success metric. Related-work coverage is preliminary.
+## Inspect and reproduce
 
-## Reproducibility and license
+- [Technical report](docs/TECHNICAL_REPORT.md): what changed and what did not.
+- [Reproducibility](docs/REPRODUCIBILITY.md): pinned inputs, evidence checks, source overlay and remaining provenance gaps.
+- [Evidence](evidence/README.md): recorded audit output, raw benchmark data and dependency inventories.
+- [Source overlay](source/README.md): 50 RPD modules and three patches against the pinned readable edition.
+- [Attribution and license](NOTICE): upstream proof, AI assistance, Lean and Mathlib; see [LICENSE](LICENSE).
+- [Original R01 notes](history/R01.md): preserved historical snapshot; statements about verification reflect the earlier date.
 
-Canonical source commit: `72fead102f663d5c7a407964a13dc0cf9d977207`. Initial source inspection is static; formal dependency extraction and verification remain pending. Research notes distinguish algebraic deductions, conjectural arithmetic replacements and machine-checked results. Original contributions are licensed under Apache-2.0; third-party material retains its original license and attribution. No upstream source is redistributed here.
+To check the packaged data and integrity without Lean, run with Python 3.11+:
+
+```sh
+python3 scripts/verify_evidence.py
+```
+
+This verifies file hashes and reported metrics, not mathematical proof correctness. The source inventory contains all 50 RPD module sources, and the static import graph matches the recorded 851 project module names. The overlay and audit code are supplied for inspection and prospective reproduction; the complete overlay has not yet been rebuilt from source. Please do not interpret a successful data check as independent formal certification.
+
+## Pinned references
+
+- [Readable upstream development, commit 72fead102f663d5c7a407964a13dc0cf9d977207](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh), including [GUIDE](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md), [INDEX](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/INDEX.md) and [NOTICE](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/NOTICE).
+- [Alpöge's remark](https://alpo.ge/remark.pdf), linked by the upstream README.
+- [Lean 4 v4.35.0](https://github.com/leanprover/lean4/tree/v4.35.0); [Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679).
+
+Project coordination: Joan Abad Batalla (JoanAbad82). Research, formalization and audits are AI-assisted with ChatGPT; no claim that a human has independently reviewed every argument. Original contributions are offered under Apache-2.0; upstream and dependency notices remain applicable.

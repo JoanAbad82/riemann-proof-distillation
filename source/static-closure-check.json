@@ -1,0 +1,22 @@
+{
+  "method": "Static one-line import scan from Main using exact candidate sources; not a Lean parser or replay",
+  "static_project_modules": 851,
+  "recorded_project_modules": 851,
+  "static_only": [],
+  "recorded_only": [],
+  "external_import_roots": [
+    "Lean",
+    "Mathlib",
+    "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional",
+    "Mathlib.LinearAlgebra.Charpoly.Basic",
+    "Mathlib.LinearAlgebra.Eigenspace.Minpoly",
+    "Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card",
+    "Mathlib.LinearAlgebra.Projectivization.Basic",
+    "Mathlib.LinearAlgebra.Projectivization.Cardinality",
+    "Mathlib.LinearAlgebra.Span.TensorProduct",
+    "Mathlib.Probability.Kernel.Composition.IntegralCompProd",
+    "Mathlib.Probability.Kernel.Composition.MeasureCompProd",
+    "Mathlib.Probability.Kernel.WithDensity"
+  ],
+  "matches_recorded_project_module_names": true
+}

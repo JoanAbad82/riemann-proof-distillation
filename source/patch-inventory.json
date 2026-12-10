@@ -1,0 +1,32 @@
+[
+  {
+    "module": "New.UpperBound.ElementaryDivisors.Edges",
+    "target": "grh/src/New/UpperBound/ElementaryDivisors/Edges.lean",
+    "patch": "source/patches/Edges.patch",
+    "original_sha256": "b579eb56cfb4815bfcc7fe5f3df6a6454fb76ac814205ceb778eed16250154fe",
+    "replacement_sha256": "5c81cd55b15cebcf2253ac8d9e66ac254910bf0302439660729d94756e67c79f",
+    "patch_sha256": "e170082be55bc3dcb8ee66f7b1aa645129828f9916300544292d73cb5af37527",
+    "historical_olean_sha256": "6c16ed7d5be332416bc44b7cbc41832f2a6720f05d9b845cc685460becdb327f",
+    "change": "F20 exact-signature arithmetic replacement"
+  },
+  {
+    "module": "New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem",
+    "target": "grh/src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean",
+    "patch": "source/patches/ElementaryDivisorTheorem.patch",
+    "original_sha256": "064dad1fba047df64008246d40e006c521254e9be40919d4095e11e4526fdd39",
+    "replacement_sha256": "94c487ad90cf7c881f02be411959abe40e7dae92de1832626c454e040e5b956d",
+    "patch_sha256": "f9d6219abfd57f1b429d138736d3188a0a0f854a44c0706d43810c75823b43b9",
+    "historical_olean_sha256": "1116f4d5f7e69ac36333e28579477ddbadf068a629dc4d63673a037b41827d3f",
+    "change": "F20 exact-signature arithmetic replacement"
+  },
+  {
+    "module": "New.Reduction.OneSidedBound",
+    "target": "grh/src/New/Reduction/OneSidedBound.lean",
+    "patch": "source/patches/OneSidedBound.patch",
+    "original_sha256": "125f8fca0ff5e6e10da9a61c4ce0ad00b8ab42d7ebbafb9853ab4e6c22ba1004",
+    "replacement_sha256": "fe0fb6fc18df15d29ee140d386c5e6e0856296ceed5df2a4e573e88d175209a0",
+    "patch_sha256": "e802f6f6f509ba0b1528a56428acb4e1ae85f6faa7e9c16c214c83060c7bc3a7",
+    "historical_olean_sha256": "efa633e8f8dfba73bb768a36518adbeae68eb855d1a6682c8ec74d9430529840",
+    "change": "F23 import and use of alternative inequality"
+  }
+]

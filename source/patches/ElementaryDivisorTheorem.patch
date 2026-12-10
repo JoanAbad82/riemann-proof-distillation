@@ -1,0 +1,363 @@
+--- a/grh/src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean
++++ b/grh/src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean
+@@ -99,6 +99,140 @@
+ 
+ section LinearAlgebra
+ 
++-- Limit typeclass search during the replacement proofs; restore the original
++-- instance and its verified priority immediately after them.
++attribute [-instance] IsRegularLocalRing.toIsLocalRing
++
++/-- Truncated integral elimination. Only the normalized pivot vectors are
++retained; the residual rows have precision u. -/
++private lemma rpd_truncated_pivots {O K E : Type*}
++    [CommRing O] [IsDomain O] [ValuationRing O]
++    [Fintype K] [DecidableEq K] [Fintype E] [DecidableEq E]
++    (C : Submodule O (K → O)) (u : O) (R : Matrix E K O)
++    (s : Finset K) (D : Matrix K E O)
++    (hC : ∀ j, D.col j ∈ C)
++    (hR : ∀ j, R *ᵥ D.col j = 0)
++    (hz : ∀ i ∉ s, ∀ j, D i j = 0) :
++    ∃ V : Finset (K → O),
++      (∀ v ∈ V, u • v ∈ C ∧ R *ᵥ v = 0 ∧ ∀ i ∉ s, v i = 0) ∧
++      LinearIndepOn (ResidueField O) (fun v i ↦ residue O (v i)) (V : Set (K → O)) ∧
++      D.mulVecLin.range ≤ Submodule.span O (V : Set (K → O)) ⊔ u • ⊤ := by
++  classical
++  induction s using Finset.strongInductionOn generalizing D
++  rename_i s ih
++  by_cases hstop : ∀ i j, u ∣ D i j
++  · refine ⟨∅,by simp,by simpa using linearIndepOn_empty (ResidueField O) (fun (v : K → O) i ↦ residue O (v i)),?_⟩
++    rw [range_mulVecLin]
++    apply Submodule.span_le.mpr
++    rintro _ ⟨j,rfl⟩
++    choose z hzz using (fun i ↦ hstop i j)
++    have he : D.col j = u • z := by ext i; exact hzz i
++    rw [he]
++    exact mem_sup_right (smul_mem_pointwise_smul _ u ⊤ mem_top)
++  · push_neg at hstop
++    obtain ⟨i1,j1,hbad⟩ := hstop
++    -- Choose an actual entry dividing all entries, by finite total divisibility.
++    let f : K × E → O := fun a ↦ D a.1 a.2
++    have hmin (s' : Finset (K × E)) : s'.Nonempty →
++        ∃ a ∈ s', ∀ b ∈ s', f a ∣ f b := by
++      induction s' using Finset.induction_on with
++      | empty => simp
++      | @insert a b ha ih' =>
++        intro _
++        by_cases hb : b.Nonempty
++        · obtain ⟨c,hc,hd⟩ := ih' hb
++          rcases ValuationRing.dvd_total (f a) (f c) with hac | hca
++          · refine ⟨a,mem_insert_self _ _,fun d hd' ↦ ?_⟩
++            rcases mem_insert.mp hd' with rfl | hd'
++            · exact dvd_rfl
++            · exact hac.trans (hd d hd')
++          · refine ⟨c,mem_insert_of_mem hc,fun d hd' ↦ ?_⟩
++            rcases mem_insert.mp hd' with rfl | hd'
++            · exact hca
++            · exact hd d hd'
++        · rw [Finset.not_nonempty_iff_eq_empty.mp hb]
++          exact ⟨a,by simp,by simp⟩
++    obtain ⟨⟨i0,j0⟩,_,ht⟩ := hmin univ ⟨(i1,j1),mem_univ _⟩
++    let t := D i0 j0
++    have ht' (i : K) (j : E) : t ∣ D i j := ht (i,j) (mem_univ _)
++    have htu : ¬u ∣ t := fun h ↦ hbad (h.trans (ht' i1 j1))
++    have ht0 : t ≠ 0 := fun h ↦ htu (h ▸ dvd_zero u)
++    have hi0 : i0 ∈ s := by
++      by_contra hn
++      exact ht0 (hz i0 hn j0)
++    have htu' : t ∣ u := (ValuationRing.dvd_total t u).resolve_right htu
++    choose v hv using (fun i ↦ ht' i j0)
++    choose rho hrho using (fun j ↦ ht' i0 j)
++    have hvcol : t • v = D.col j0 := by ext i; exact (hv i).symm
++    have hvi : v i0 = 1 := by
++      apply mul_left_cancel₀ ht0
++      simpa [t] using (hv i0).symm
++    have hvz (i : K) (hi : i ∉ s) : v i = 0 := by
++      apply mul_left_cancel₀ ht0
++      rw [← hv i,hz i hi,mul_zero]
++    have hvR : R *ᵥ v = 0 := by
++      apply smul_right_injective _ ht0
++      change t • (R *ᵥ v) = t • (0 : E → O)
++      rw [← mulVec_smul,hvcol,hR,smul_zero]
++    have hvC : u • v ∈ C := by
++      obtain ⟨b,hb⟩ := htu'
++      rw [hb,mul_comm,mul_smul,hvcol]
++      exact smul_mem _ _ (hC j0)
++    let D' : Matrix K E O := D - Matrix.of (fun i j ↦ rho j * D i j0)
++    have hD' (j : E) : D'.col j = D.col j - rho j • D.col j0 := by ext i; rfl
++    have hC' (j : E) : D'.col j ∈ C := by rw [hD']; exact sub_mem (hC j) (smul_mem _ _ (hC j0))
++    have hR' (j : E) : R *ᵥ D'.col j = 0 := by rw [hD',mulVec_sub,mulVec_smul,hR,hR,smul_zero,sub_zero]
++    have hz' (i : K) (hi : i ∉ s.erase i0) (j : E) : D' i j = 0 := by
++      by_cases he : i=i0
++      · subst i
++        change D i0 j - rho j * D i0 j0 = 0
++        rw [hrho j]
++        ring
++      · have hs : i ∉ s := fun h ↦ hi (mem_erase.mpr ⟨he,h⟩)
++        change D i j - rho j * D i j0 = 0
++        rw [hz i hs j,hz i hs j0,mul_zero,sub_zero]
++    obtain ⟨V,hV,hli,hspan⟩ := ih (s.erase i0) (erase_ssubset hi0) D' hC' hR' hz'
++    refine ⟨insert v V,?_,?_,?_⟩
++    · intro w hw
++      rcases mem_insert.mp hw with rfl | hw
++      · exact ⟨hvC,hvR,hvz⟩
++      · exact ⟨(hV w hw).1,(hV w hw).2.1,fun i hi ↦ (hV w hw).2.2 i (fun h ↦ hi (mem_of_mem_erase h))⟩
++    · rw [Finset.coe_insert,linearIndepOn_insert_iff]
++      refine ⟨hli,fun hmem ↦ ?_⟩
++      exfalso
++      let L : (K → ResidueField O) →ₗ[ResidueField O] ResidueField O := LinearMap.proj i0
++      have hle : Submodule.span (ResidueField O) ((fun v i ↦ residue O (v i)) '' (V : Set (K → O))) ≤ L.ker := by
++        apply Submodule.span_le.mpr
++        rintro _ ⟨w,hw,rfl⟩
++        change residue O (w i0) = 0
++        rw [(hV w hw).2.2 i0 (by simp),map_zero]
++      have h := hle hmem
++      change residue O (v i0) = 0 at h
++      rw [hvi,map_one] at h
++      exact one_ne_zero h
++    · rw [range_mulVecLin]
++      apply Submodule.span_le.mpr
++      rintro _ ⟨j,rfl⟩
++      have hmem : D'.col j ∈ Submodule.span O (V : Set (K → O)) ⊔ u • ⊤ :=
++        hspan ⟨Pi.single j 1,by simp⟩
++      have hsub : Submodule.span O (V : Set (K → O)) ≤
++          Submodule.span O (↑(insert v V) : Set (K → O)) :=
++        Submodule.span_mono (fun w hw ↦ Finset.mem_insert_of_mem hw)
++      have hle : Submodule.span O (V : Set (K → O)) ⊔ u • ⊤ ≤
++          Submodule.span O (↑(insert v V) : Set (K → O)) ⊔ u • ⊤ :=
++        sup_le_sup hsub le_rfl
++      have hmem' : D'.col j ∈ Submodule.span O (↑(insert v V) : Set (K → O)) ⊔ u • ⊤ :=
++        hle hmem
++      have hv' : rho j • D.col j0 ∈ Submodule.span O (↑(insert v V) : Set (K → O)) ⊔ u • ⊤ := by
++        rw [← hvcol]
++        exact mem_sup_left (smul_mem _ _ (smul_mem _ _ (Submodule.subset_span (mem_insert_self _ _))))
++      have he : D.col j = D'.col j + rho j • D.col j0 := by rw [hD',sub_add_cancel]
++      rw [he]
++      exact add_mem hmem' hv'
++
++
++
++
+ variable {O X I E : Type*} [CommRing O]
+ 
+ variable (X) in
+@@ -145,13 +279,52 @@
+     (hw : w ∈ maximalIdeal O) (hu : a * w ∣ u)
+     (h_le : a • (⊤ : Submodule O (E → O)) ≤ G ⊔ u • ⊤) :
+     a • (⊤ : Submodule O (E → O)) ≤ G := by
+-  have h_small : u • ⊤ ≤ maximalIdeal O • a • (⊤ : Submodule O (E → O)) := by
+-    obtain ⟨v, rfl : u = a * w * v⟩ := hu
+-    rintro _ ⟨η, -, rfl⟩
+-    have h_assoc : (a * w * v) • η = w • a • v • η := by rw [mul_comm a w, mul_smul, mul_smul]
+-    exact Set.mem_of_eq_of_mem h_assoc (smul_mem_smul hw (smul_mem_pointwise_smul _ a ⊤ mem_top))
+-  exact le_of_le_smul_of_le_jacobson_bot (Module.Finite.fg_top.map _)
+-    (maximalIdeal_le_jacobson ⊥) (h_le.trans (sup_le_sup_left h_small G))
++  classical
++  have hex (j : E) : ∃ g ∈ G, ∃ z : E → O, g + u • z = a • Pi.single j 1 := by
++    obtain ⟨g,hg,v,hv,heq⟩ := Submodule.mem_sup.mp
++      (h_le (smul_mem_pointwise_smul _ a ⊤ mem_top : a • Pi.single j 1 ∈ a • (⊤ : Submodule O (E → O))))
++    obtain ⟨z,-,rfl⟩ := hv
++    exact ⟨g,hg,z,heq⟩
++  choose g hg z hz using hex
++  obtain ⟨v,hv⟩ := hu
++  let U : Matrix E E O := 1 - (w*v) • Matrix.of (fun i j ↦ z j i)
++  have hU : U.map (residue O) = 1 := by
++    have hw0 : residue O w = 0 := by simpa only [residue_eq_zero_iff] using hw
++    ext i j
++    simp [U,hw0,Matrix.one_apply]
++  have hdet : IsUnit U.det := by
++    apply (residue_ne_zero_iff_isUnit _).mp
++    rw [RingHom.map_det]
++    change (U.map (residue O)).det ≠ 0
++    rw [hU,det_one]
++    exact one_ne_zero
++  have hcol (j : E) : (a • U).col j ∈ G := by
++    have heq : (a • U).col j = g j := by
++      ext i
++      have hh := congrFun (hz j) i
++      change g j i + u * z j i = a * (Pi.single j (1:O) : E → O) i at hh
++      change a * (U i j) = _
++      simp only [U,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul,Matrix.of_apply]
++      rw [Matrix.one_apply]
++      have hsingle : (Pi.single j (1:O) : E → O) i = (if i=j then 1 else 0 : O) := by
++        by_cases h : i=j <;> simp [h]
++      rw [hsingle,hv] at hh
++      calc
++        a * ((if i = j then 1 else 0) - w * v * z j i) =
++            a * (if i = j then 1 else 0) - a * w * v * z j i := by ring
++        _ = g j i := by rw [← hh]; ring
++    rw [heq]
++    exact hg j
++  rintro _ ⟨η,-,rfl⟩
++  have heq : a • η = (a • U) *ᵥ (U⁻¹ *ᵥ η) := by
++    rw [smul_mulVec,mulVec_mulVec η U U⁻¹,mul_nonsing_inv _ hdet,one_mulVec]
++  change a • η ∈ G
++  have hs : (a • U) *ᵥ (U⁻¹ *ᵥ η) =
++      ∑ j, ((U⁻¹ *ᵥ η) j) • (a • U).col j := by
++    ext i
++    simp [Matrix.mulVec,dotProduct,Matrix.col,Finset.sum_apply,mul_comm]
++  rw [heq,hs]
++  exact Submodule.sum_mem _ fun j _ ↦ smul_mem _ _ (hcol j)
+ 
+ /-- Let `O` be a valuation domain. Let the matrix `Q` have the left inverse `R`, so that its columns
+ are a basis of a direct summand of `O ^ (X × I)`, and let `B` be a near inverse of `A`: `A * B ≡ a`
+@@ -170,61 +343,104 @@
+       Fintype.card E + #s ≤ Fintype.card X * finrank (ResidueField O) S ∧
+       a • (⊤ : Submodule O (E → O)) ≤ (A * Q).mulVecLin.range ⊔ span O (s : Set (E → O)) := by
+   classical
+-  obtain ⟨U, t, h_ker : ∀ j : X × I, t j ≠ 0 → R *ᵥ U.val.col j = 0,
+-      h_span : Q.mulVecLin.range ⊔ B.mulVecLin.range =
+-        Q.mulVecLin.range ⊔ span O (Set.range fun j : X × I ↦ t j • U.val.col j)⟩ :=
+-    exists_elementary_divisors_mod_summand hR B
+-  -- The exceptional indices are those with `0 ≠ t j ∣ u`; at the others `u ∣ t j`.
+-  let J : Finset (X × I) := {j | t j ∣ u ∧ t j ≠ 0}
+-  have hJ {j : X × I} : j ∈ J ↔ t j ∣ u ∧ t j ≠ 0 := mem_filter_univ _
+-  have h_dvd (j : X × I) (hj : j ∉ J) : u ∣ t j := by
+-    grind [ValuationRing.dvd_total u (t j), dvd_zero]
+-  refine ⟨J.image fun j ↦ A *ᵥ U.val.col j, ?_, ?_⟩
+-  · -- The columns of `Q` and the exceptional columns of `U` reduce into `S`.
+-    have h_reduce {φ : X × I → O} (hφ : u • φ ∈ valuedIn X C) (x : X) :
+-        (fun i : I ↦ residue O (φ (x, i))) ∈ S :=
+-      hS _ (mem_valuedIn.1 hφ x)
+-    have hQ_col (j : E) : u • Q.col j ∈ valuedIn X C :=
+-      smul_mem _ u (hQ ⟨Pi.single j 1, by simp⟩)
+-    have hU_col (j : X × I) (hj : j ∈ J) : u • U.val.col j ∈ valuedIn X C := by
+-      obtain ⟨⟨v, hv : u = t j * v⟩, -⟩ := hJ.1 hj
+-      have h_mem : t j • U.val.col j ∈ valuedIn X C :=
+-        (h_span.ge.trans (sup_le hQ hB)) (mem_sup_right (subset_span ⟨j, rfl⟩))
+-      rw [hv, mul_comm, mul_smul]
+-      exact smul_mem _ v h_mem
+-    have h_count : Fintype.card E + #J ≤ Fintype.card X * finrank (ResidueField O) S :=
+-      card_add_card_le_mul_finrank hR (fun j hj ↦ h_ker j (hJ.1 hj).right)
+-        (fun j ↦ h_reduce (hQ_col j)) fun j hj ↦ h_reduce (hU_col j hj)
+-    exact (Nat.add_le_add_left card_image_le _).trans h_count
+-  · set G : Submodule O (E → O) :=
+-      (A * Q).mulVecLin.range ⊔ span O (J.image fun j ↦ A *ᵥ U.val.col j : Finset (E → O))
+-    -- Apply `A` to the module spanned by the images of `Q` and `B`.
+-    have h_map : Submodule.map A.mulVecLin (Q.mulVecLin.range ⊔ B.mulVecLin.range) ≤
+-        G ⊔ u • ⊤ := by
+-      rw [h_span, Submodule.map_sup, ← LinearMap.range_comp, ← mulVecLin_mul, map_span, sup_le_iff,
+-        span_le]
+-      refine ⟨le_sup_of_le_left le_sup_left, ?_⟩
+-      rintro _ ⟨_, ⟨j, rfl⟩, rfl⟩
+-      rw [SetLike.mem_coe, map_smul, mulVecLin_apply]
+-      by_cases hj : j ∈ J
+-      · exact mem_sup_left (smul_mem _ _ (mem_sup_right (subset_span (mem_image_of_mem _ hj))))
+-      · obtain ⟨v, hv : t j = u * v⟩ := h_dvd j hj
+-        rw [hv, mul_smul]
+-        exact mem_sup_right (smul_mem_pointwise_smul _ u ⊤ mem_top)
+-    have h_mod : a • (⊤ : Submodule O (E → O)) ≤ G ⊔ u • ⊤ := by
+-      rintro _ ⟨η, -, rfl⟩
+-      choose Y hY using h_near
+-      have h_matrix : u • of Y = A * B - a • (1 : Matrix E E O) :=
+-        Matrix.ext fun i j ↦ (hY i j).symm
+-      have h_eq : a • η = A *ᵥ B *ᵥ η - u • of Y *ᵥ η := by
+-        rw [mulVec_mulVec, ← smul_mulVec, ← sub_mulVec, h_matrix, sub_sub_cancel, smul_mulVec,
+-          one_mulVec]
+-      change a • η ∈ G ⊔ u • ⊤
+-      rw [h_eq]
+-      have h_image : A *ᵥ B *ᵥ η ∈ G ⊔ u • ⊤ :=
+-        h_map (mem_map_of_mem (mem_sup_right (LinearMap.mem_range_self _ η)))
+-      exact sub_mem h_image (mem_sup_right (smul_mem_pointwise_smul _ u ⊤ mem_top))
+-    exact smul_top_le_of_le_sup_smul_top hw hu h_mod
++  let F := ResidueField O
++  let K := X × I
++  let D : Matrix K E O := B - Q*(R*B)
++  have hD (j : E) : D.col j = B.col j - Q *ᵥ ((R*B).col j) := by
++    rw [← Matrix.col_mul_eq_mulVec_col]; rfl
++  have hDC (j : E) : D.col j ∈ valuedIn X C := by
++    rw [hD]
++    exact sub_mem (hB ⟨Pi.single j 1,by simp⟩) (hQ ⟨_,rfl⟩)
++  have hDR (j : E) : R *ᵥ D.col j = 0 := by
++    rw [hD,mulVec_sub,mulVec_mulVec,hR,one_mulVec,Matrix.col_mul_eq_mulVec_col,sub_self]
++  obtain ⟨V,hV,hli,hspan⟩ := rpd_truncated_pivots (valuedIn X C) u R univ D hDC hDR
++    (by intro i hi; exact (hi (mem_univ i)).elim)
++  let qf : Matrix K E F := Q.map (residue O)
++  let rf : Matrix E K F := R.map (residue O)
++  let vf (v : K → O) (i : K) : F := residue O (v i)
++  have hrf : rf*qf=1 := by rw [← Matrix.map_mul,hR]; simp [rf,qf]
++  have hQli : LinearIndependent F qf.col := by
++    apply LinearIndependent.of_comp rf.mulVecLin
++    have he : (⇑rf.mulVecLin ∘ qf.col) = Pi.basisFun F E := by
++      funext j
++      change rf *ᵥ qf.col j = _
++      rw [← Matrix.col_mul_eq_mulVec_col,hrf]
++      ext i
++      by_cases h : i=j <;> simp [Matrix.col,Matrix.one_apply,Pi.basisFun_apply,Pi.single_apply,h,eq_comm]
++    rw [he]
++    exact (Pi.basisFun F E).linearIndependent
++  have hrfv (v : K → O) (hv : v ∈ V) : rf *ᵥ vf v = 0 := by
++    have hh := congrArg (fun z : E → O ↦ fun i ↦ residue O (z i)) (hV v hv).2.1
++    ext i
++    have h := congrFun hh i
++    simpa [rf,vf,Matrix.mulVec,dotProduct,map_sum,map_mul] using h
++  have hLI : LinearIndependent F (Sum.elim qf.col (fun v : V ↦ vf v.val)) := by
++    rw [linearIndependent_sum]
++    refine ⟨hQli,hli,?_⟩
++    change Disjoint (Submodule.span F (Set.range qf.col)) (Submodule.span F (Set.range (fun v : V ↦ vf v.val)))
++    apply Submodule.disjoint_def.mpr
++    intro z hzq hzv
++    have hz0 : rf *ᵥ z = 0 := by
++      have hker : Submodule.span F (Set.range (fun v : V ↦ vf v.val)) ≤ rf.mulVecLin.ker := by
++        apply Submodule.span_le.mpr
++        rintro _ ⟨v,rfl⟩
++        exact hrfv v.val v.prop
++      exact hker hzv
++    rw [← range_mulVecLin] at hzq
++    obtain ⟨c,hc⟩ := hzq
++    change qf *ᵥ c = z at hc
++    have hc0 : c=0 := by rw [← hc,mulVec_mulVec,hrf,one_mulVec] at hz0; exact hz0
++    rw [← hc,hc0,mulVec_zero]
++  let gen : E ⊕ V → K → F := Sum.elim qf.col (fun v : V ↦ vf v.val)
++  have hSgen (j : E ⊕ V) (x : X) : (fun i : I ↦ gen j (x,i)) ∈ S := by
++    cases j with
++    | inl j =>
++      have hq : Q.col j ∈ valuedIn X C := hQ ⟨Pi.single j 1,by simp⟩
++      exact hS (fun i : I ↦ Q (x,i) j) (mem_valuedIn.1 (smul_mem _ u hq) x)
++    | inr v =>
++      apply hS
++      exact mem_valuedIn.1 (hV v.val v.prop).1 x
++  let genS (j : E ⊕ V) : X → S := fun x ↦ ⟨fun i ↦ gen j (x,i),hSgen j x⟩
++  let L : (X → S) →ₗ[F] (K → F) := {
++    toFun := fun z xi ↦ (z xi.1).val xi.2
++    map_add' := by intro a b; rfl
++    map_smul' := by intro a b; rfl }
++  have hgen : LinearIndependent F genS := by
++    apply LinearIndependent.of_comp L
++    exact hLI
++  have hcount := hgen.fintype_card_le_finrank
++  rw [Fintype.card_sum, Fintype.card_coe, finrank_pi_fintype] at hcount
++  simp only [sum_const,card_univ,nsmul_eq_mul,Nat.cast_id] at hcount
++  let s : Finset (E → O) := V.image fun v ↦ A *ᵥ v
++  refine ⟨s,(Nat.add_le_add_left card_image_le _).trans hcount,?_⟩
++  let G : Submodule O (E → O) := (A*Q).mulVecLin.range ⊔ Submodule.span O (s : Set (E → O))
++  have hMap : D.mulVecLin.range ≤ (G ⊔ u • ⊤).comap A.mulVecLin := by
++    apply hspan.trans
++    apply sup_le
++    · apply Submodule.span_le.mpr
++      intro v hv
++      change A *ᵥ v ∈ G ⊔ u • ⊤
++      exact mem_sup_left (mem_sup_right (Submodule.subset_span (mem_image_of_mem _ hv)))
++    · rintro _ ⟨z,-,rfl⟩
++      change A *ᵥ (u • z) ∈ G ⊔ u • ⊤
++      rw [mulVec_smul]
++      exact mem_sup_right (smul_mem_pointwise_smul _ u ⊤ mem_top)
++  have hBsplit : B = Q*(R*B)+D := by simp [D]
++  have hAB (η : E → O) : A *ᵥ (B *ᵥ η) ∈ G ⊔ u • ⊤ := by
++    rw [hBsplit,add_mulVec,mulVec_add,← mulVec_mulVec, mulVec_mulVec _ A Q]
++    exact add_mem (mem_sup_left (mem_sup_left ⟨_,rfl⟩)) (hMap ⟨η,rfl⟩)
++  apply smul_top_le_of_le_sup_smul_top hw hu
++  rintro _ ⟨η,-,rfl⟩
++  choose Y hY using h_near
++  have h_matrix : u • Matrix.of Y = A * B - a • (1 : Matrix E E O) :=
++    Matrix.ext fun i j ↦ (hY i j).symm
++  have h_eq : a • η = A *ᵥ B *ᵥ η - u • Matrix.of Y *ᵥ η := by
++    rw [mulVec_mulVec, ← smul_mulVec, ← sub_mulVec, h_matrix, sub_sub_cancel, smul_mulVec, one_mulVec]
++  change a • η ∈ G ⊔ u • ⊤
++  rw [h_eq]
++  exact sub_mem (hAB η) (mem_sup_right (smul_mem_pointwise_smul _ u ⊤ mem_top))
++
++attribute [instance 1000] IsRegularLocalRing.toIsLocalRing
+ 
+ /-- The colengths add along a product. If `a • O ^ E` lies in the span of the image of `A` and of a
+ finite set `s`, then the colength of the image of `d' * A * d` plus `z • O ^ E` in `O ^ E` divides

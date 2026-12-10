@@ -1,0 +1,18 @@
+--- a/grh/src/New/Reduction/OneSidedBound.lean
++++ b/grh/src/New/Reduction/OneSidedBound.lean
+@@ -1,5 +1,5 @@
+ import New.Reduction.Data.Existence
+-import New.Reduction.MainInequality
++import CompleteTerminal
+ import New.Reduction.Zeros.Criterion
+ import New.Reduction.Zeros.PrimeNumberTheorem
+ import Statements
+@@ -48,7 +48,7 @@
+     (mul_pos_iff_of_pos_right h_logB_pos).1 (h_aPlaces_pos.trans_le h_card)
+   have h_ratio : (#D.aPlaces : ℝ) / #D.bPlaces ≤ D.logB := (div_le_iff₀' h_bPlaces_pos).2 h_card
+   have h_main : D.totalRemainder ≤ D.f * D.a * D.logB ^ 5 / D.m :=
+-    (le_div_iff₀' hm).2 (star_inequality D)
++    (le_div_iff₀' hm).2 (D.rpd_star_inequality)
+   calc primeRemainder P.d P.q₀ D.x
+       = D.totalRemainder / (D.a * #D.bPlaces) + primeRemainder P.d P.q₀ D.x₁ -
+           #D.aPlaces / #D.bPlaces * primeRemainder P.d 1 D.x₁ := by

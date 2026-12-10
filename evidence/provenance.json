@@ -1,0 +1,228 @@
+{
+  "snapshot": "F23-F25 research snapshot",
+  "upstream_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "lean": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "public_repository_base": {
+    "commit": "8e28430d9fae1e1e6b985d5f13e30c48e22d8fd6",
+    "readme_git_blob": "a87c480856a6dc30b5b11e6afddfc22517af1b35"
+  },
+  "private_archives": {
+    "F22-terminal-arithmetic-01": {
+      "manifest_sha256": "c0d469a1f7319529d7c9788b98924c443867f0be59fb87da51a79b0e8a97d052",
+      "result_sha256": "bc39da3e8efbb98f5550398a476d69a6b4ac62d1b13e0ee39f1755abbd314c20"
+    },
+    "F23-final-consumer-01": {
+      "manifest_sha256": "270aa95d514a859fe7d954f2f7f5de4a496f4e121828179bd25735651a42930e",
+      "result_sha256": "fc548b46e307c029cb1bcbad81d4aba561df72b85e5c29bdb14d4ab71119bb37"
+    },
+    "F24-comparative-assessment-01": {
+      "manifest_sha256": "76422e20705adba2f29373523e883d874be640c41c7fae55de424b94db4809cb",
+      "result_sha256": "9ae3f9bfe54622bbecc6f19cc7e2ba0da7262b3d14c8456ded5dfbfe0497cd7f"
+    },
+    "F25-efficiency-comparison-01": {
+      "manifest_sha256": "14c9ddbb6d41f47b7898cb38d4e471d83fe7342ca4f6ad42fc455cf683ae6031",
+      "result_sha256": "72ecc9f07779a924a5b5399c85d3b4870d3bb11bcb9344820e7e5b8d46de71ae"
+    }
+  },
+  "historical_f23_main_olean_sha256": "2dd5f662c8b5617067f0b42daec2bda653378c68de2207afba74677b15a0c686",
+  "original_f25_main_olean_sha256": "2dd5f662c8b5617067f0b42daec2bda653378c68de2207afba74677b15a0c686",
+  "included_evidence": [
+    {
+      "phase": "F23-final-consumer-01",
+      "file": "evidence/F23/final-audit.txt",
+      "original_sha256": "60d3120297b5bd67fdcccd1b3b6b5275881a8163959908bbd8a933b75eb0c16d",
+      "distributed_sha256": "0e655fa304bb7952cdc6b3f6007880ec8bd3b2634693629215790d5a01a7f14b",
+      "redaction": "private command/path removed or replaced"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "evidence/F25/comparison.json",
+      "original_sha256": "20f8c163b7d113ce1d4bd7d896fe418a4ad389036e88b875b2d9e15842aed791",
+      "distributed_sha256": "20f8c163b7d113ce1d4bd7d896fe418a4ad389036e88b875b2d9e15842aed791",
+      "redaction": "none"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "evidence/F25/build-metrics.json",
+      "original_sha256": "310dd671c605d13175b6a085dc8c79fc3416fc882929b112071487048096a5d9",
+      "distributed_sha256": "310dd671c605d13175b6a085dc8c79fc3416fc882929b112071487048096a5d9",
+      "redaction": "none"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "evidence/F25/baseline-declarations.tsv",
+      "original_sha256": "1c950212df3645ac86480a87ec17190b27f498594d68e91119a0dae9a49def27",
+      "distributed_sha256": "1c950212df3645ac86480a87ec17190b27f498594d68e91119a0dae9a49def27",
+      "redaction": "none"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "evidence/F25/variant-declarations.tsv",
+      "original_sha256": "b234588932ffa03216cc25a0ec13ccedad538f5a9d35e7c2c5ea408490f728f1",
+      "distributed_sha256": "b234588932ffa03216cc25a0ec13ccedad538f5a9d35e7c2c5ea408490f728f1",
+      "redaction": "none"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "evidence/F25/baseline-modules.tsv",
+      "original_sha256": "47be313d9eea5515ea378aa62b8b68f95aee9a89db506d35c4b092d954923a28",
+      "distributed_sha256": "47be313d9eea5515ea378aa62b8b68f95aee9a89db506d35c4b092d954923a28",
+      "redaction": "none"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "evidence/F25/variant-modules.tsv",
+      "original_sha256": "75ec90c48af1060e4bb8c1d049453dc48c917edfe4deb3d0d3bd9bb1cb83fcfb",
+      "distributed_sha256": "75ec90c48af1060e4bb8c1d049453dc48c917edfe4deb3d0d3bd9bb1cb83fcfb",
+      "redaction": "none"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "evidence/F25/original-only.tsv",
+      "original_sha256": "912185fb038c66b8c297efca4ba625db924f26178072523a01e135d1c69dbce5",
+      "distributed_sha256": "912185fb038c66b8c297efca4ba625db924f26178072523a01e135d1c69dbce5",
+      "redaction": "none"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "evidence/F25/variant-only.tsv",
+      "original_sha256": "17a47b6e2df6ffa8e96dd464d975fb332f8c638a6b4f95823848e9e6cfa24f6b",
+      "distributed_sha256": "17a47b6e2df6ffa8e96dd464d975fb332f8c638a6b4f95823848e9e6cfa24f6b",
+      "redaction": "none"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "evidence/F25/baseline-final-metrics.txt",
+      "original_sha256": "810245682716a480de2c7dac522d5124b6b007911564a0af65ea7fc543cb610e",
+      "distributed_sha256": "810245682716a480de2c7dac522d5124b6b007911564a0af65ea7fc543cb610e",
+      "redaction": "none"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "evidence/F25/variant-final-metrics.txt",
+      "original_sha256": "d3ffc8fd76439eaf06f013ce3a29e500f246ad341083543ae24f30ac55dba652",
+      "distributed_sha256": "d3ffc8fd76439eaf06f013ce3a29e500f246ad341083543ae24f30ac55dba652",
+      "redaction": "none"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "evidence/F25/timing/original-Edges-1.txt",
+      "original_sha256": "e7950b4cf12e7cf2ab2edd928b3d0c91523cd844f4f67fd087c97a59ac12a031",
+      "distributed_sha256": "9b50b4211a6a75ca419a5e81db8d5a27fde90e0f428e65287eaeb66d150d55de",
+      "redaction": "private command/path removed or replaced"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "evidence/F25/timing/original-Edges-2.txt",
+      "original_sha256": "87e695b05ea3308590f3c3569909f05783138ba06332414d0a3cff6e10d7661d",
+      "distributed_sha256": "04ea11f269f302175757c1fbc0fe6420951af3830b093d9a918b704a62536037",
+      "redaction": "private command/path removed or replaced"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "evidence/F25/local-proof/original-Edges.txt",
+      "original_sha256": "c66351e685df0704f00dd2873bfbe0521d7e28ab728d713e4599e9cff4892a96",
+      "distributed_sha256": "baa6103fa8b1e23cde89a7721aac74834d0000739cddf59e91e52d4075270159",
+      "redaction": "private command/path removed or replaced"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "evidence/F25/timing/original-Middle-1.txt",
+      "original_sha256": "a951a6d0000ff2330716d5678a2a5e286399c33e71bb87583f3af72582d6c9bc",
+      "distributed_sha256": "a7087a647c2ab48d891768637c21c39dc74b5cc3b209da609364f5ba04e06c49",
+      "redaction": "private command/path removed or replaced"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "evidence/F25/timing/original-Middle-2.txt",
+      "original_sha256": "31dae9762ead46561115eaf43af4c8c43853352d681a435a60150f2a4b28ed0f",
+      "distributed_sha256": "0ab12193926ac769e2d5277c4105af2c24396fe2c28f7fe3bb2abba8e156ba64",
+      "redaction": "private command/path removed or replaced"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "evidence/F25/local-proof/original-Middle.txt",
+      "original_sha256": "3bfd1a1563875a8dd8b73af70ec4f998a64c0aba506dddbdca2fb5c44aed498c",
+      "distributed_sha256": "0a348037c73134c33326b0525093af10e02dfc71c21f75d6617d90b32d84436a",
+      "redaction": "private command/path removed or replaced"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "evidence/F25/timing/variant-Edges-1.txt",
+      "original_sha256": "b4b8739bad38045dcd75e2865ba1c0308219186dd6ce345e36921384aa4da5a0",
+      "distributed_sha256": "f44697296e1d3b52276a5a917034ef4b60aeafc3f8acfbce6fe5e1d95221ab08",
+      "redaction": "private command/path removed or replaced"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "evidence/F25/timing/variant-Edges-2.txt",
+      "original_sha256": "d957305250e67c0e33784de07ca02bfb4b38dc592ac6f0e0b72b18ebdc167744",
+      "distributed_sha256": "035d6bdbc7b6860a0cc27f29c60c70d5db4c22cd6f6e1aac32332cadc6e53029",
+      "redaction": "private command/path removed or replaced"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "evidence/F25/local-proof/variant-Edges.txt",
+      "original_sha256": "e579c09713d493af28a54e9ddab3ee27d51526e28619c21163fed5a66594321c",
+      "distributed_sha256": "08da4dfcc6d9cd4096b0b312f4d16f5104308daa28ac518c5b13fac6d3907d03",
+      "redaction": "private command/path removed or replaced"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "evidence/F25/timing/variant-Middle-1.txt",
+      "original_sha256": "c4b55bb68c8befc93e56f6402adb893b3e3697b442b88605744fa050efc7c339",
+      "distributed_sha256": "4d12cc8ffa08c3f9f3823ce24b4630cd4cbad3f7135c4999d75ac3841a91fab8",
+      "redaction": "private command/path removed or replaced"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "evidence/F25/timing/variant-Middle-2.txt",
+      "original_sha256": "826e4c9f545ae830cd9b13f9e9e6b0c89e3ae8c4c386d719d88a9e843a9d61f4",
+      "distributed_sha256": "aa76a101642e484c73bbbefea9576062056e8628782419754aa245b321503b3a",
+      "redaction": "private command/path removed or replaced"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "evidence/F25/local-proof/variant-Middle.txt",
+      "original_sha256": "1a310096682b72de96f14e86931240fbb4cc1e282ef4d52c25bdd601c3d80313",
+      "distributed_sha256": "884adc8c491f73955bc024013dbebfe320ec147ab3c15bb3063b87d76b904919",
+      "redaction": "private command/path removed or replaced"
+    },
+    {
+      "phase": "F23-final-consumer-01",
+      "file": "scripts/FinalAudit.lean",
+      "original_sha256": "bddaf16cc6b6252a7249474d21e77ff5c1da404b36e159847af17bb0e9f2b401",
+      "distributed_sha256": "bddaf16cc6b6252a7249474d21e77ff5c1da404b36e159847af17bb0e9f2b401",
+      "redaction": "none"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "scripts/ProofMetrics.lean",
+      "original_sha256": "739f52c2d6c95a983fdddb97efa9e3c082c39b240a23b09c08e99d7edc6d4059",
+      "distributed_sha256": "739f52c2d6c95a983fdddb97efa9e3c082c39b240a23b09c08e99d7edc6d4059",
+      "redaction": "none"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "scripts/MiddleMetrics.lean",
+      "original_sha256": "7f3c09dc3d57a1f2d02ccdee650fca43c4308c4760124a199593e07acd6a75bd",
+      "distributed_sha256": "7f3c09dc3d57a1f2d02ccdee650fca43c4308c4760124a199593e07acd6a75bd",
+      "redaction": "none"
+    },
+    {
+      "phase": "F25-efficiency-comparison-01",
+      "file": "scripts/FinalMetrics.lean",
+      "original_sha256": "04c5856705db47d55ce19675907e495629f67d55b5371044871f1da61b173437",
+      "distributed_sha256": "e604bd05ca7f2ff39bd1bf96eb61db49b853dc76dbecfd8af55b08c8a6d141b2",
+      "redaction": "output root made relative; adapted version not executed"
+    }
+  ],
+  "limits": [
+    "local artifact reuse",
+    "relative cached baseline",
+    "no independent clean build",
+    "historical KernelProjection source-manifest gap"
+  ]
+}

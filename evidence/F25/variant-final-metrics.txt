@@ -1,0 +1,19 @@
+FINAL_METRICS arm=final-variant roots=5 declarations=220349 imported_modules=12262 reached_modules=5441 missing=0 axioms=[Quot.sound,
+ Classical.choice,
+ propext] traversal_ns=25131897377
+ORIGINAL_STAR=false VARIANT_STAR=true
+EDGE_HELPER New.exists_elementary_divisors_mod_summand: false
+EDGE_HELPER New.card_add_card_le_mul_finrank: false
+EDGE_HELPER New.card_le_mul_finrank_of_dual_rows: false
+EDGE_HELPER New.exists_mul_inv_eq_mul_diagonal: false
+EDGE_HELPER New.prod_dvd_pow_sum_card: false
+EDGE_HELPER New.FrobeniusCycle.dvd_of_forall_dvd_mul_inv_apply: false
+ROOT riemannHypothesis type=RiemannHypothesis tree_nodes=3
+ROOT riemannZeta_eq_zero_re type=RiemannZetaZerosOnLine tree_nodes=1
+ROOT LFunction_ne_zero_of_half_lt_re type=DirichletLNonvanishingRightOfHalf tree_nodes=1
+ROOT LFunction_eq_zero_re type=DirichletLZerosOnLine tree_nodes=3
+ROOT LFunction_eq_zero_re_of_isPrimitive type=PrimitiveDirichletLZerosOnLine tree_nodes=63
+FINAL_KERNEL_ROOTS trial=1 ns=560776 checked=5
+FINAL_KERNEL_ROOTS trial=2 ns=260436 checked=5
+FINAL_KERNEL_ROOTS trial=3 ns=253489 checked=5
+FINAL_METRICS_PASS
