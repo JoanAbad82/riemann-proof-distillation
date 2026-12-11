@@ -7,3 +7,7 @@ The source bytes have been checked, including the 48 historical modules recovere
 The three patches pass git apply --check against the pinned checkout. An offline disposable clone test of prepare_overlay.py --apply confirmed exact bytes for the 50 sources and three patched files, only expected changes, and valid Lake TOML. No Lean build was performed. The static import order and closure check are an additional inventory comparison, not a clean build or evidence of source/binary equivalence. A source build with the prospective overlay/Lake configuration has not been run. Read ../docs/REPRODUCIBILITY.md for the required reproduction steps and provenance limitations.
 
 In particular, Edges.lean and ElementaryDivisorTheorem.lean contain the exact F20 changes; OneSidedBound.lean has the exact F23 import/call substitution. All other original source files are supplied by the pinned upstream checkout, not redistributed here. The selected compiled environment used in F23 had historical cached dependencies; do not assume all of those have been independently linked to sources.
+
+## F28–F29 update
+
+HybridClosed is corrected syntactically; both historical and current source hashes are recorded. The historical 49/50 manifest correspondence refers to the original source snapshot. All 50 sources and three original-source patches remain present. See ../docs/REPRODUCTION_UPDATE.md for subsequent reconstruction and exact limits.

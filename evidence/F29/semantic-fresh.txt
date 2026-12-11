@@ -1,0 +1,7 @@
+'RPD.coefficientField_formula_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUX RPD.rpdCoefficientField._proof_1: proposition=true axioms=[propext, Classical.choice, Quot.sound]
+AUX RPD.rpdCoefficientField._proof_2: proposition=true axioms=[propext, Classical.choice, Quot.sound]
+AUX RPD.rpdCoefficientField._proof_3: proposition=true axioms=[propext, Classical.choice, Quot.sound]
+AUX RPD.rpdCoefficientField._proof_4: absent
+AUX RPD.rpdCoefficientField._proof_5: absent
+SEMANTIC_CHECK_PASS

@@ -1,0 +1,1307 @@
+DECL RPD.rpdCoefficientField._proof_5 TYPE ∀ {E : Type} [inst : Field.{0} E] [inst_1 : @NumberField.{0} E inst]
+  (τ :
+    @RingHom.{0, 0} E Complex
+      (@Semiring.toNonAssocSemiring.{0} E
+        (@CommSemiring.toSemiring.{0} E (@Semifield.toCommSemiring.{0} E (@Field.toSemifield.{0} E inst))))
+      (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)),
+  @IsScalarTower.{0, 0, 0} Rat
+    (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+          (@NumberField.to_charZero.{0} E inst inst_1))
+        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+          Complex.instCharZero)
+        (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+          Complex.instRing
+          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+            (@NumberField.to_charZero.{0} E inst inst_1))
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          τ)))
+    Complex
+    (@SMulZeroClass.toSMul.{0, 0} Rat
+      (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+            (@NumberField.to_charZero.{0} E inst inst_1))
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+            Complex.instRing
+            (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+              (@NumberField.to_charZero.{0} E inst inst_1))
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            τ)))
+      (@AddZero.toZero.{0}
+        (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+              (@NumberField.to_charZero.{0} E inst inst_1))
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+              Complex.instRing
+              (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                (@NumberField.to_charZero.{0} E inst inst_1))
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero)
+              τ)))
+        (@AddZeroClass.toAddZero.{0}
+          (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+              (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                (@NumberField.to_charZero.{0} E inst inst_1))
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero)
+              (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+                Complex.instRing
+                (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                  (@NumberField.to_charZero.{0} E inst inst_1))
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero)
+                τ)))
+          (@AddMonoid.toAddZeroClass.{0}
+            (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                  (@NumberField.to_charZero.{0} E inst inst_1))
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero)
+                (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+                  Complex.instRing
+                  (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                    (@NumberField.to_charZero.{0} E inst inst_1))
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)
+                  τ)))
+            (@AddMonoidWithOne.toAddMonoid.{0}
+              (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                    (@NumberField.to_charZero.{0} E inst inst_1))
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)
+                  (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+                    Complex.instRing
+                    (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                      (@NumberField.to_charZero.{0} E inst inst_1))
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero)
+                    τ)))
+              (@AddGroupWithOne.toAddMonoidWithOne.{0}
+                (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                    (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                      (@NumberField.to_charZero.{0} E inst inst_1))
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero)
+                    (@RingHom.toRatAlgHom.{0, 0} E Complex
+                      (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                      (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                        (@NumberField.to_charZero.{0} E inst inst_1))
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      τ)))
+                (@Ring.toAddGroupWithOne.{0}
+                  (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                        (@NumberField.to_charZero.{0} E inst inst_1))
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      (@RingHom.toRatAlgHom.{0, 0} E Complex
+                        (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                          (@NumberField.to_charZero.{0} E inst inst_1))
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        τ)))
+                  (@DivisionRing.toRing.{0}
+                    (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                          (@NumberField.to_charZero.{0} E inst inst_1))
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        (@RingHom.toRatAlgHom.{0, 0} E Complex
+                          (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                            (@NumberField.to_charZero.{0} E inst inst_1))
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          τ)))
+                    (@Field.toDivisionRing.{0}
+                      (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                            (@NumberField.to_charZero.{0} E inst inst_1))
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          (@RingHom.toRatAlgHom.{0, 0} E Complex
+                            (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                            (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                              (@NumberField.to_charZero.{0} E inst inst_1))
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                            τ)))
+                      (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        (@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                            (@NumberField.to_charZero.{0} E inst inst_1))
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          (@RingHom.toRatAlgHom.{0, 0} E Complex
+                            (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                            (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                              (@NumberField.to_charZero.{0} E inst inst_1))
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                            τ)))))))))))
+      (@DistribSMul.toSMulZeroClass.{0, 0} Rat
+        (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+              (@NumberField.to_charZero.{0} E inst inst_1))
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+              Complex.instRing
+              (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                (@NumberField.to_charZero.{0} E inst inst_1))
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero)
+              τ)))
+        (@AddMonoid.toAddZeroClass.{0}
+          (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+              (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                (@NumberField.to_charZero.{0} E inst inst_1))
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero)
+              (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+                Complex.instRing
+                (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                  (@NumberField.to_charZero.{0} E inst inst_1))
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero)
+                τ)))
+          (@AddMonoidWithOne.toAddMonoid.{0}
+            (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                  (@NumberField.to_charZero.{0} E inst inst_1))
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero)
+                (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+                  Complex.instRing
+                  (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                    (@NumberField.to_charZero.{0} E inst inst_1))
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)
+                  τ)))
+            (@AddGroupWithOne.toAddMonoidWithOne.{0}
+              (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                    (@NumberField.to_charZero.{0} E inst inst_1))
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)
+                  (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+                    Complex.instRing
+                    (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                      (@NumberField.to_charZero.{0} E inst inst_1))
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero)
+                    τ)))
+              (@Ring.toAddGroupWithOne.{0}
+                (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                    (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                      (@NumberField.to_charZero.{0} E inst inst_1))
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero)
+                    (@RingHom.toRatAlgHom.{0, 0} E Complex
+                      (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                      (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                        (@NumberField.to_charZero.{0} E inst inst_1))
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      τ)))
+                (@DivisionRing.toRing.{0}
+                  (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                        (@NumberField.to_charZero.{0} E inst inst_1))
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      (@RingHom.toRatAlgHom.{0, 0} E Complex
+                        (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                          (@NumberField.to_charZero.{0} E inst inst_1))
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        τ)))
+                  (@Field.toDivisionRing.{0}
+                    (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                          (@NumberField.to_charZero.{0} E inst inst_1))
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        (@RingHom.toRatAlgHom.{0, 0} E Complex
+                          (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                            (@NumberField.to_charZero.{0} E inst inst_1))
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          τ)))
+                    (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      (@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                          (@NumberField.to_charZero.{0} E inst inst_1))
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        (@RingHom.toRatAlgHom.{0, 0} E Complex
+                          (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                            (@NumberField.to_charZero.{0} E inst inst_1))
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          τ)))))))))
+        (@DistribMulAction.toDistribSMul.{0, 0} Rat
+          (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+              (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                (@NumberField.to_charZero.{0} E inst inst_1))
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero)
+              (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+                Complex.instRing
+                (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                  (@NumberField.to_charZero.{0} E inst inst_1))
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero)
+                τ)))
+          Rat.monoid
+          (@AddMonoidWithOne.toAddMonoid.{0}
+            (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                  (@NumberField.to_charZero.{0} E inst inst_1))
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero)
+                (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+                  Complex.instRing
+                  (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                    (@NumberField.to_charZero.{0} E inst inst_1))
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)
+                  τ)))
+            (@AddGroupWithOne.toAddMonoidWithOne.{0}
+              (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                    (@NumberField.to_charZero.{0} E inst inst_1))
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)
+                  (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+                    Complex.instRing
+                    (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                      (@NumberField.to_charZero.{0} E inst inst_1))
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero)
+                    τ)))
+              (@Ring.toAddGroupWithOne.{0}
+                (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                    (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                      (@NumberField.to_charZero.{0} E inst inst_1))
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero)
+                    (@RingHom.toRatAlgHom.{0, 0} E Complex
+                      (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                      (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                        (@NumberField.to_charZero.{0} E inst inst_1))
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      τ)))
+                (@DivisionRing.toRing.{0}
+                  (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                        (@NumberField.to_charZero.{0} E inst inst_1))
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      (@RingHom.toRatAlgHom.{0, 0} E Complex
+                        (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                          (@NumberField.to_charZero.{0} E inst inst_1))
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        τ)))
+                  (@Field.toDivisionRing.{0}
+                    (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                          (@NumberField.to_charZero.{0} E inst inst_1))
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        (@RingHom.toRatAlgHom.{0, 0} E Complex
+                          (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                            (@NumberField.to_charZero.{0} E inst inst_1))
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          τ)))
+                    (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      (@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                          (@NumberField.to_charZero.{0} E inst inst_1))
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        (@RingHom.toRatAlgHom.{0, 0} E Complex
+                          (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                            (@NumberField.to_charZero.{0} E inst inst_1))
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          τ))))))))
+          (@Module.toDistribMulAction.{0, 0} Rat
+            (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                  (@NumberField.to_charZero.{0} E inst inst_1))
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero)
+                (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+                  Complex.instRing
+                  (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                    (@NumberField.to_charZero.{0} E inst inst_1))
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)
+                  τ)))
+            Rat.semiring
+            (@Semiring.toAddCommMonoid.{0}
+              (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                    (@NumberField.to_charZero.{0} E inst inst_1))
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)
+                  (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+                    Complex.instRing
+                    (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                      (@NumberField.to_charZero.{0} E inst inst_1))
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero)
+                    τ)))
+              (@Ring.toSemiring.{0}
+                (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                    (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                      (@NumberField.to_charZero.{0} E inst inst_1))
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero)
+                    (@RingHom.toRatAlgHom.{0, 0} E Complex
+                      (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                      (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                        (@NumberField.to_charZero.{0} E inst inst_1))
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      τ)))
+                (@DivisionRing.toRing.{0}
+                  (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                        (@NumberField.to_charZero.{0} E inst inst_1))
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      (@RingHom.toRatAlgHom.{0, 0} E Complex
+                        (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                          (@NumberField.to_charZero.{0} E inst inst_1))
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        τ)))
+                  (@Field.toDivisionRing.{0}
+                    (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                          (@NumberField.to_charZero.{0} E inst inst_1))
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        (@RingHom.toRatAlgHom.{0, 0} E Complex
+                          (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                            (@NumberField.to_charZero.{0} E inst inst_1))
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          τ)))
+                    (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      (@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                          (@NumberField.to_charZero.{0} E inst inst_1))
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        (@RingHom.toRatAlgHom.{0, 0} E Complex
+                          (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                            (@NumberField.to_charZero.{0} E inst inst_1))
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          τ)))))))
+            (@NormedSpace.toModule.{0, 0} Rat
+              (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                    (@NumberField.to_charZero.{0} E inst inst_1))
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)
+                  (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+                    Complex.instRing
+                    (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                      (@NumberField.to_charZero.{0} E inst inst_1))
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero)
+                    τ)))
+              Rat.instNormedField
+              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0}
+                (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                    (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                      (@NumberField.to_charZero.{0} E inst inst_1))
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero)
+                    (@RingHom.toRatAlgHom.{0, 0} E Complex
+                      (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                      (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                        (@NumberField.to_charZero.{0} E inst inst_1))
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      τ)))
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0}
+                  (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                        (@NumberField.to_charZero.{0} E inst inst_1))
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      (@RingHom.toRatAlgHom.{0, 0} E Complex
+                        (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                          (@NumberField.to_charZero.{0} E inst inst_1))
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        τ)))
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0}
+                    (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                          (@NumberField.to_charZero.{0} E inst inst_1))
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        (@RingHom.toRatAlgHom.{0, 0} E Complex
+                          (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                            (@NumberField.to_charZero.{0} E inst inst_1))
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          τ)))
+                    (@NormedCommRing.toSeminormedCommRing.{0}
+                      (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                            (@NumberField.to_charZero.{0} E inst inst_1))
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          (@RingHom.toRatAlgHom.{0, 0} E Complex
+                            (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                            (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                              (@NumberField.to_charZero.{0} E inst inst_1))
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                            τ)))
+                      (@NormedField.toNormedCommRing.{0}
+                        (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                              (@NumberField.to_charZero.{0} E inst inst_1))
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                            (@RingHom.toRatAlgHom.{0, 0} E Complex
+                              (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                              (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                                (@NumberField.to_charZero.{0} E inst inst_1))
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                              τ)))
+                        (@SubfieldClass.toNormedField.{0, 0}
+                          (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                          Complex
+                          (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+                          Complex.instNormedField RPD.rpdCoefficientField._proof_2
+                          (@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                            (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                              (@NumberField.to_charZero.{0} E inst inst_1))
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                            (@RingHom.toRatAlgHom.{0, 0} E Complex
+                              (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                              (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                                (@NumberField.to_charZero.{0} E inst inst_1))
+                              (@DivisionRing.toRatAlgebra.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                              τ))))))))
+              (@NormedAlgebra.toNormedSpace.{0, 0} Rat
+                (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                    (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                      (@NumberField.to_charZero.{0} E inst inst_1))
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero)
+                    (@RingHom.toRatAlgHom.{0, 0} E Complex
+                      (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                      (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                        (@NumberField.to_charZero.{0} E inst inst_1))
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      τ)))
+                Rat.instNormedField
+                (@SeminormedCommRing.toSeminormedRing.{0}
+                  (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                        (@NumberField.to_charZero.{0} E inst inst_1))
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      (@RingHom.toRatAlgHom.{0, 0} E Complex
+                        (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                          (@NumberField.to_charZero.{0} E inst inst_1))
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        τ)))
+                  (@NormedCommRing.toSeminormedCommRing.{0}
+                    (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                          (@NumberField.to_charZero.{0} E inst inst_1))
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        (@RingHom.toRatAlgHom.{0, 0} E Complex
+                          (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                            (@NumberField.to_charZero.{0} E inst inst_1))
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          τ)))
+                    (@NormedField.toNormedCommRing.{0}
+                      (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                            (@NumberField.to_charZero.{0} E inst inst_1))
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          (@RingHom.toRatAlgHom.{0, 0} E Complex
+                            (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                            (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                              (@NumberField.to_charZero.{0} E inst inst_1))
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                            τ)))
+                      (@SubfieldClass.toNormedField.{0, 0}
+                        (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero))
+                        Complex
+                        (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero))
+                        Complex.instNormedField RPD.rpdCoefficientField._proof_2
+                        (@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                            (@NumberField.to_charZero.{0} E inst inst_1))
+                          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            Complex.instCharZero)
+                          (@RingHom.toRatAlgHom.{0, 0} E Complex
+                            (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                            (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                              (@NumberField.to_charZero.{0} E inst inst_1))
+                            (@DivisionRing.toRatAlgebra.{0} Complex
+                              (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+                            τ))))))
+                (@SubalgebraClass.toNormedAlgebra.{0, 0, 0}
+                  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero))
+                  Rat Complex Rat.instNormedField
+                  (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                    (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                      (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))
+                  (@normedAlgebraRat.{0} Complex (@NormedField.toNormedDivisionRing.{0} Complex Complex.instNormedField)
+                    Complex.instCharZero (@RCLike.toNormedAlgebra.{0} Complex Complex.instRCLike))
+                  (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero))
+                  RPD.rpdCoefficientField._proof_3 RPD.rpdCoefficientField._proof_4
+                  (@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                    (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                      (@NumberField.to_charZero.{0} E inst inst_1))
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero)
+                    (@RingHom.toRatAlgHom.{0, 0} E Complex
+                      (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                      (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                        (@NumberField.to_charZero.{0} E inst inst_1))
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      τ)))))))))
+    (@SMulZeroClass.toSMul.{0, 0}
+      (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+            (@NumberField.to_charZero.{0} E inst inst_1))
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+            Complex.instRing
+            (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+              (@NumberField.to_charZero.{0} E inst inst_1))
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            τ)))
+      Complex
+      (@AddZero.toZero.{0} Complex
+        (@AddZeroClass.toAddZero.{0} Complex
+          (@AddMonoid.toAddZeroClass.{0} Complex
+            (@SubNegMonoid.toAddMonoid.{0} Complex
+              (@AddGroup.toSubNegMonoid.{0} Complex (@AddCommGroup.toAddGroup.{0} Complex Complex.addCommGroup))))))
+      (@DistribSMul.toSMulZeroClass.{0, 0}
+        (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+              (@NumberField.to_charZero.{0} E inst inst_1))
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+              Complex.instRing
+              (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                (@NumberField.to_charZero.{0} E inst inst_1))
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero)
+              τ)))
+        Complex
+        (@AddMonoid.toAddZeroClass.{0} Complex
+          (@SubNegMonoid.toAddMonoid.{0} Complex
+            (@AddGroup.toSubNegMonoid.{0} Complex (@AddCommGroup.toAddGroup.{0} Complex Complex.addCommGroup))))
+        (@DistribMulAction.toDistribSMul.{0, 0}
+          (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+              (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                (@NumberField.to_charZero.{0} E inst inst_1))
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero)
+              (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+                Complex.instRing
+                (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                  (@NumberField.to_charZero.{0} E inst inst_1))
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero)
+                τ)))
+          Complex
+          (@Semiring.toMonoid.{0}
+            (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                  (@NumberField.to_charZero.{0} E inst inst_1))
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero)
+                (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+                  Complex.instRing
+                  (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                    (@NumberField.to_charZero.{0} E inst inst_1))
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)
+                  τ)))
+            (@Ring.toSemiring.{0}
+              (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                    (@NumberField.to_charZero.{0} E inst inst_1))
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)
+                  (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+                    Complex.instRing
+                    (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                      (@NumberField.to_charZero.{0} E inst inst_1))
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero)
+                    τ)))
+              (@DivisionRing.toRing.{0}
+                (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                    (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                      (@NumberField.to_charZero.{0} E inst inst_1))
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero)
+                    (@RingHom.toRatAlgHom.{0, 0} E Complex
+                      (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                      (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                        (@NumberField.to_charZero.{0} E inst inst_1))
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      τ)))
+                (@Field.toDivisionRing.{0}
+                  (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                        (@NumberField.to_charZero.{0} E inst inst_1))
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      (@RingHom.toRatAlgHom.{0, 0} E Complex
+                        (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                          (@NumberField.to_charZero.{0} E inst inst_1))
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        τ)))
+                  (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero)
+                    (@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                        (@NumberField.to_charZero.{0} E inst inst_1))
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      (@RingHom.toRatAlgHom.{0, 0} E Complex
+                        (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                          (@NumberField.to_charZero.{0} E inst inst_1))
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        τ)))))))
+          (@SubNegMonoid.toAddMonoid.{0} Complex
+            (@AddGroup.toSubNegMonoid.{0} Complex (@AddCommGroup.toAddGroup.{0} Complex Complex.addCommGroup)))
+          (@Module.toDistribMulAction.{0, 0}
+            (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                  (@NumberField.to_charZero.{0} E inst inst_1))
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero)
+                (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+                  Complex.instRing
+                  (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                    (@NumberField.to_charZero.{0} E inst inst_1))
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)
+                  τ)))
+            Complex
+            (@Ring.toSemiring.{0}
+              (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                  (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                    (@NumberField.to_charZero.{0} E inst inst_1))
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)
+                  (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+                    Complex.instRing
+                    (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                      (@NumberField.to_charZero.{0} E inst inst_1))
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero)
+                    τ)))
+              (@DivisionRing.toRing.{0}
+                (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                    (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                      (@NumberField.to_charZero.{0} E inst inst_1))
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero)
+                    (@RingHom.toRatAlgHom.{0, 0} E Complex
+                      (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                      (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                        (@NumberField.to_charZero.{0} E inst inst_1))
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      τ)))
+                (@Field.toDivisionRing.{0}
+                  (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                        (@NumberField.to_charZero.{0} E inst inst_1))
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      (@RingHom.toRatAlgHom.{0, 0} E Complex
+                        (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                          (@NumberField.to_charZero.{0} E inst inst_1))
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        τ)))
+                  (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+                    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                      Complex.instCharZero)
+                    (@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                      (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                        (@NumberField.to_charZero.{0} E inst inst_1))
+                      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        Complex.instCharZero)
+                      (@RingHom.toRatAlgHom.{0, 0} E Complex
+                        (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst)) Complex.instRing
+                        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                          (@NumberField.to_charZero.{0} E inst inst_1))
+                        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          Complex.instCharZero)
+                        τ))))))
+            (@AddCommGroup.toAddCommMonoid.{0} Complex Complex.addCommGroup)
+            (@IntermediateField.instModuleSubtypeMem.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero)
+              Complex (@AddCommGroup.toAddCommMonoid.{0} Complex Complex.addCommGroup)
+              (@Semiring.toModule.{0} Complex
+                (@CommSemiring.toSemiring.{0} Complex
+                  (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField))))
+              (@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                  (@NumberField.to_charZero.{0} E inst inst_1))
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero)
+                (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+                  Complex.instRing
+                  (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                    (@NumberField.to_charZero.{0} E inst inst_1))
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)
+                  τ)))))))
+    (@SMulZeroClass.toSMul.{0, 0} Rat Complex
+      (@AddZero.toZero.{0} Complex
+        (@AddZeroClass.toAddZero.{0} Complex
+          (@AddMonoid.toAddZeroClass.{0} Complex
+            (@SubNegMonoid.toAddMonoid.{0} Complex
+              (@AddGroup.toSubNegMonoid.{0} Complex (@AddCommGroup.toAddGroup.{0} Complex Complex.addCommGroup))))))
+      (@DistribSMul.toSMulZeroClass.{0, 0} Rat Complex
+        (@AddMonoid.toAddZeroClass.{0} Complex
+          (@SubNegMonoid.toAddMonoid.{0} Complex
+            (@AddGroup.toSubNegMonoid.{0} Complex (@AddCommGroup.toAddGroup.{0} Complex Complex.addCommGroup))))
+        (@DistribMulAction.toDistribSMul.{0, 0} Rat Complex Rat.monoid
+          (@SubNegMonoid.toAddMonoid.{0} Complex
+            (@AddGroup.toSubNegMonoid.{0} Complex (@AddCommGroup.toAddGroup.{0} Complex Complex.addCommGroup)))
+          (@Module.toDistribMulAction.{0, 0} Rat Complex Rat.semiring
+            (@AddCommGroup.toAddCommMonoid.{0} Complex Complex.addCommGroup)
+            (@NormedSpace.toModule.{0, 0} Rat Complex Rat.instNormedField
+              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                    (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                      (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))))
+              (@NormedAlgebra.toNormedSpace.{0, 0} Rat Complex Rat.instNormedField
+                (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                    (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))
+                (@normedAlgebraRat.{0} Complex (@NormedField.toNormedDivisionRing.{0} Complex Complex.instNormedField)
+                  Complex.instCharZero (@RCLike.toNormedAlgebra.{0} Complex Complex.instRCLike))))))))
+DEPS RPD.rpdCoefficientField._proof_5 [NormedCommRing.toSeminormedCommRing,
+ Semiring.toModule,
+ RCLike.toNormedAlgebra,
+ CommSemiring.toSemiring,
+ DistribMulAction.toDistribSMul,
+ AddCommGroup.toAddCommMonoid,
+ IntermediateField.instSMulMemClass,
+ IntermediateField,
+ IsScalarTower,
+ NormedSpace.toModule,
+ AddMonoid.toAddZeroClass,
+ Rat,
+ IntermediateField.toField,
+ Complex.instNormedField,
+ AddGroupWithOne.toAddMonoidWithOne,
+ AddCommGroup.toAddGroup,
+ RingHom,
+ Membership.mem,
+ NormedField.toField,
+ CommCStarAlgebra.toNormedCommRing,
+ Field.toDivisionRing,
+ AddZeroClass.toAddZero,
+ normedAlgebraRat,
+ RingHom.toRatAlgHom,
+ Subtype,
+ IntermediateField.instSubfieldClass,
+ DistribSMul.toSMulZeroClass,
+ DivisionRing.toRing,
+ Complex.instRCLike,
+ IsScalarTower.rat,
+ RPD.rpdCoefficientField._proof_3,
+ NormedField.toNormedDivisionRing,
+ Field.toSemifield,
+ Complex.addCommGroup,
+ DivisionRing.toRatAlgebra,
+ AddZero.toZero,
+ AlgHom.fieldRange,
+ Rat.instNormedField,
+ Rat.instField,
+ AddGroup.toSubNegMonoid,
+ NormedAlgebra.toNormedSpace,
+ NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing,
+ Semiring.toMonoid,
+ RPD.rpdCoefficientField._proof_4,
+ SeminormedCommRing.toSeminormedRing,
+ NonUnitalSeminormedRing.toSeminormedAddCommGroup,
+ SubfieldClass.toField._proof_12,
+ NumberField.to_charZero,
+ IntermediateField.instSetLike,
+ RPD.rpdCoefficientField._proof_2,
+ Module.toDistribMulAction,
+ SMulZeroClass.toSMul,
+ Semifield.toCommSemiring,
+ IntermediateField.instModuleSubtypeMem,
+ AddMonoidWithOne.toAddMonoid,
+ instCommCStarAlgebraComplex,
+ NormedField.toNormedCommRing,
+ SubNegMonoid.toAddMonoid,
+ Complex,
+ SeminormedCommRing.toNonUnitalSeminormedCommRing,
+ Complex.instRing,
+ Rat.monoid,
+ Semiring.toNonAssocSemiring,
+ Ring.toSemiring,
+ Field,
+ Rat.semiring,
+ NumberField,
+ Semiring.toAddCommMonoid,
+ Ring.toAddGroupWithOne,
+ SetLike.instMembership,
+ Complex.instField,
+ Complex.instCharZero,
+ SubalgebraClass.toNormedAlgebra,
+ Complex.instSemiring,
+ SubfieldClass.toNormedField]
+AXIOMS RPD.rpdCoefficientField._proof_5 [propext, Classical.choice, Quot.sound]
+DECL RPD.rpdCoefficientField._proof_2 TYPE @SubfieldClass.{0, 0}
+  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+  Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+  (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+DEPS RPD.rpdCoefficientField._proof_2 [IntermediateField,
+ Rat,
+ Field.toDivisionRing,
+ IntermediateField.instSubfieldClass,
+ DivisionRing.toRatAlgebra,
+ Rat.instField,
+ SubfieldClass,
+ IntermediateField.instSetLike,
+ Complex,
+ Complex.instField,
+ Complex.instCharZero]
+AXIOMS RPD.rpdCoefficientField._proof_2 [propext, Classical.choice, Quot.sound]
+DECL RPD.rpdCoefficientField._proof_4 TYPE @SMulMemClass.{0, 0, 0}
+  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+  Rat Complex
+  (@Algebra.toSMul.{0, 0} Rat Complex (@Semifield.toCommSemiring.{0} Rat (@Field.toSemifield.{0} Rat Rat.instField))
+    (@CommSemiring.toSemiring.{0} Complex
+      (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))
+    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+  (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+DEPS RPD.rpdCoefficientField._proof_4 [CommSemiring.toSemiring,
+ IntermediateField.instSMulMemClass,
+ IntermediateField,
+ Rat,
+ SMulMemClass,
+ Algebra.toSMul,
+ Field.toDivisionRing,
+ Field.toSemifield,
+ DivisionRing.toRatAlgebra,
+ Rat.instField,
+ IntermediateField.instSetLike,
+ Semifield.toCommSemiring,
+ Complex,
+ Complex.instField,
+ Complex.instCharZero]
+AXIOMS RPD.rpdCoefficientField._proof_4 [propext, Classical.choice, Quot.sound]
+DECL RPD.rpdCoefficientField._proof_1 TYPE ∀ {E : Type} [inst : Field.{0} E] [inst_1 : @NumberField.{0} E inst]
+  (τ :
+    @RingHom.{0, 0} E Complex
+      (@Semiring.toNonAssocSemiring.{0} E
+        (@CommSemiring.toSemiring.{0} E (@Semifield.toCommSemiring.{0} E (@Field.toSemifield.{0} E inst))))
+      (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring)),
+  @CharZero.{0}
+    (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+          (@NumberField.to_charZero.{0} E inst inst_1))
+        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+          Complex.instCharZero)
+        (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+          Complex.instRing
+          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+            (@NumberField.to_charZero.{0} E inst inst_1))
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          τ)))
+    (@AddGroupWithOne.toAddMonoidWithOne.{0}
+      (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+            (@NumberField.to_charZero.{0} E inst inst_1))
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+            Complex.instRing
+            (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+              (@NumberField.to_charZero.{0} E inst inst_1))
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            τ)))
+      (@Ring.toAddGroupWithOne.{0}
+        (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+              (@NumberField.to_charZero.{0} E inst inst_1))
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+              Complex.instRing
+              (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                (@NumberField.to_charZero.{0} E inst inst_1))
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero)
+              τ)))
+        (@DivisionRing.toRing.{0}
+          (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+              (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                (@NumberField.to_charZero.{0} E inst inst_1))
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero)
+              (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+                Complex.instRing
+                (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                  (@NumberField.to_charZero.{0} E inst inst_1))
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero)
+                τ)))
+          (@Field.toDivisionRing.{0}
+            (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                  (@NumberField.to_charZero.{0} E inst inst_1))
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero)
+                (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+                  Complex.instRing
+                  (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                    (@NumberField.to_charZero.{0} E inst inst_1))
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)
+                  τ)))
+            (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero)
+              (@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+                (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                  (@NumberField.to_charZero.{0} E inst inst_1))
+                (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                  Complex.instCharZero)
+                (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+                  Complex.instRing
+                  (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                    (@NumberField.to_charZero.{0} E inst inst_1))
+                  (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                    Complex.instCharZero)
+                  τ)))))))
+DEPS RPD.rpdCoefficientField._proof_1 [CommSemiring.toSemiring,
+ IntermediateField.charZero,
+ IntermediateField,
+ Rat,
+ IntermediateField.toField,
+ AddGroupWithOne.toAddMonoidWithOne,
+ RingHom,
+ Membership.mem,
+ Field.toDivisionRing,
+ RingHom.toRatAlgHom,
+ Subtype,
+ DivisionRing.toRing,
+ Field.toSemifield,
+ DivisionRing.toRatAlgebra,
+ CharZero,
+ AlgHom.fieldRange,
+ Rat.instField,
+ Rat.instCharZero,
+ NumberField.to_charZero,
+ IntermediateField.instSetLike,
+ Semifield.toCommSemiring,
+ Complex,
+ Complex.instRing,
+ Semiring.toNonAssocSemiring,
+ Field,
+ NumberField,
+ Ring.toAddGroupWithOne,
+ SetLike.instMembership,
+ Complex.instField,
+ Complex.instCharZero,
+ Complex.instSemiring]
+AXIOMS RPD.rpdCoefficientField._proof_1 [propext, Classical.choice, Quot.sound]
+DECL RPD.rpdCoefficientField._proof_3 TYPE @SubringClass.{0, 0}
+  (@IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+  Complex
+  (@Ring.toNonAssocRing.{0} Complex
+    (@DivisionRing.toRing.{0} Complex
+      (@Field.toDivisionRing.{0} Complex (@NormedField.toField.{0} Complex Complex.instNormedField))))
+  (@IntermediateField.instSetLike.{0, 0} Rat Complex Rat.instField Complex.instField
+    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero))
+DEPS RPD.rpdCoefficientField._proof_3 [Ring.toNonAssocRing,
+ IntermediateField,
+ Rat,
+ Complex.instNormedField,
+ NormedField.toField,
+ Field.toDivisionRing,
+ IntermediateField.instSubfieldClass,
+ DivisionRing.toRing,
+ DivisionRing.toRatAlgebra,
+ Rat.instField,
+ SubringClass,
+ SubfieldClass.toField._proof_12,
+ IntermediateField.instSetLike,
+ Complex,
+ Complex.instField,
+ Complex.instCharZero]
+AXIOMS RPD.rpdCoefficientField._proof_3 [propext, Classical.choice, Quot.sound]
+DECL RPD.rpdCoefficientField TYPE {E : Type} →
+  [inst : Field.{0} E] →
+    [@NumberField.{0} E inst] →
+      @RingHom.{0, 0} E Complex
+          (@Semiring.toNonAssocSemiring.{0} E
+            (@CommSemiring.toSemiring.{0} E (@Semifield.toCommSemiring.{0} E (@Field.toSemifield.{0} E inst))))
+          (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring) →
+        Complex →
+          @IntermediateField.{0, 0} Rat Complex Rat.instField Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+DEPS RPD.rpdCoefficientField [IntermediateField.restrictScalars,
+ CommSemiring.toSemiring,
+ IntermediateField,
+ Rat,
+ IntermediateField.toField,
+ RingHom,
+ Membership.mem,
+ Field.toDivisionRing,
+ Algebra.id,
+ RingHom.toRatAlgHom,
+ Set.instSingletonSet,
+ Subtype,
+ DivisionRing.toRing,
+ Field.toSemifield,
+ DivisionRing.toRatAlgebra,
+ IntermediateField.instAlgebraSubtypeMem,
+ AlgHom.fieldRange,
+ Rat.instField,
+ IntermediateField.adjoin,
+ RPD.rpdCoefficientField._proof_1,
+ NumberField.to_charZero,
+ IntermediateField.instSetLike,
+ Semifield.toCommSemiring,
+ Complex,
+ Complex.instRing,
+ Singleton.singleton,
+ Semiring.toNonAssocSemiring,
+ Field,
+ NumberField,
+ SetLike.instMembership,
+ RPD.rpdCoefficientField._proof_5,
+ Complex.instField,
+ Complex.instCharZero,
+ Complex.instSemiring,
+ Set]
+VALUE RPD.rpdCoefficientField fun {E} [inst : Field.{0} E] [inst_1 : @NumberField.{0} E inst] τ ξ ↦
+  @IntermediateField.restrictScalars.{0, 0, 0} Rat Complex
+    (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+          (@NumberField.to_charZero.{0} E inst inst_1))
+        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+          Complex.instCharZero)
+        (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+          Complex.instRing
+          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+            (@NumberField.to_charZero.{0} E inst inst_1))
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          τ)))
+    Rat.instField Complex.instField
+    (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+        Complex.instCharZero)
+      (@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+          (@NumberField.to_charZero.{0} E inst inst_1))
+        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+          Complex.instCharZero)
+        (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+          Complex.instRing
+          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+            (@NumberField.to_charZero.{0} E inst inst_1))
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          τ)))
+    (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField) Complex.instCharZero)
+    (@DivisionRing.toRatAlgebra.{0}
+      (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+            (@NumberField.to_charZero.{0} E inst inst_1))
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+            Complex.instRing
+            (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+              (@NumberField.to_charZero.{0} E inst inst_1))
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            τ)))
+      (@Field.toDivisionRing.{0}
+        (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+              (@NumberField.to_charZero.{0} E inst inst_1))
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+              Complex.instRing
+              (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                (@NumberField.to_charZero.{0} E inst inst_1))
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero)
+              τ)))
+        (@IntermediateField.toField.{0, 0} Rat Complex Rat.instField Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          (@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+            (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+              (@NumberField.to_charZero.{0} E inst inst_1))
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+              Complex.instRing
+              (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+                (@NumberField.to_charZero.{0} E inst inst_1))
+              (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+                Complex.instCharZero)
+              τ))))
+      (@RPD.rpdCoefficientField._proof_1 E inst inst_1 τ))
+    (@IntermediateField.instAlgebraSubtypeMem.{0, 0, 0} Rat Complex Rat.instField Complex.instField
+      (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+        Complex.instCharZero)
+      (@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+        (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+          (@NumberField.to_charZero.{0} E inst inst_1))
+        (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+          Complex.instCharZero)
+        (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+          Complex.instRing
+          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+            (@NumberField.to_charZero.{0} E inst inst_1))
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          τ))
+      Complex
+      (@CommSemiring.toSemiring.{0} Complex
+        (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField)))
+      (@Algebra.id.{0} Complex
+        (@Semifield.toCommSemiring.{0} Complex (@Field.toSemifield.{0} Complex Complex.instField))))
+    (@RPD.rpdCoefficientField._proof_5 E inst inst_1 τ)
+    (↥(@AlgHom.fieldRange.{0, 0, 0} Rat E Complex Rat.instField inst Complex.instField
+          (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+            (@NumberField.to_charZero.{0} E inst inst_1))
+          (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+            Complex.instCharZero)
+          (@RingHom.toRatAlgHom.{0, 0} E Complex (@DivisionRing.toRing.{0} E (@Field.toDivisionRing.{0} E inst))
+            Complex.instRing
+            (@DivisionRing.toRatAlgebra.{0} E (@Field.toDivisionRing.{0} E inst)
+              (@NumberField.to_charZero.{0} E inst inst_1))
+            (@DivisionRing.toRatAlgebra.{0} Complex (@Field.toDivisionRing.{0} Complex Complex.instField)
+              Complex.instCharZero)
+            τ)))⟮ξ⟯
+AXIOMS RPD.rpdCoefficientField [propext, Classical.choice, Quot.sound]
+COEFFICIENT_AUDIT_PASS
+	User time (seconds): 4.00
+	System time (seconds): 10.84
+	Percent of CPU this job got: 35%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:41.55
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7682496
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 141184
+	Minor (reclaiming a frame) page faults: 229070
+	Voluntary context switches: 158680
+	Involuntary context switches: 265
+	Swaps: 0
+	File system inputs: 16717464
+	File system outputs: 168
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

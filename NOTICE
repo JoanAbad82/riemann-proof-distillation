@@ -16,3 +16,5 @@ The original upstream proof and copyright are not claimed as our own.
 Original RPD contributions and these notes are offered under Apache-2.0,
 subject to the retained third-party notices and applicable licenses.
 No independent proof, priority, peer review or endorsement is claimed.
+
+F29 update: RPD corrects the position of a documentation comment in HybridClosed.lean and documents the public-source replay and CoefficientField elaboration-option experiment. No theorem statement or proof body is changed.

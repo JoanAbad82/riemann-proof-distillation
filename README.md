@@ -1,10 +1,18 @@
 # Riemann Proof Distillation
 
-**Research snapshot F23–F25 | 10 December 2026**
+**Research snapshot F23–F25 | reproduction update F28–F29, 11 December 2026**
 
 AI-assisted research into the mathematical structure of the announced Alpöge–Claude proof of the Riemann hypothesis, using the readable Lean development at the pinned upstream revision. Our objective is to identify which constructions are necessary and which can be replaced by more direct arguments.
 
-> This is a derivative research artifact, not a new independent proof of RH or GRH, a claim of priority, or a statement of mathematical community acceptance. The reported formal checks are local and reuse compiled dependencies. Independent clean-source reproduction and external mathematical review remain outstanding.
+> This is a derivative research artifact, not a new independent proof of RH or GRH, a claim of priority, or a statement of mathematical community acceptance. The reported formal checks are local and reuse compiled dependencies. External mathematical review and independent rebuilding of external libraries remain outstanding. See the reproduction update.
+
+## Public-source reproduction update (F28–F29)
+
+The 851-module variant was reconstructed from public sources with a documented syntax correction. A targeted replay of 34 affected modules, with the historical elaboration setting for CoefficientField, exactly reproduces the published 220,349-name proof/type closure and 12,262-module inventory.
+
+The strict historical closure and module-inventory criteria were met in the corrected, option-matched replay. This is local public-source reconstruction using pinned external library caches, not a reconstruction of every external library or an independent review by another researcher.
+
+See the [reproduction report](docs/REPRODUCTION_UPDATE.md) and [recorded evidence](evidence/F29/reproduction.json). The original F23/F25 measurements below are historical.
 
 ## Main result
 
@@ -44,7 +52,7 @@ To check the packaged data and integrity without Lean, run with Python 3.11+:
 python3 scripts/verify_evidence.py
 ```
 
-This verifies file hashes and reported metrics, not mathematical proof correctness. The source inventory contains all 50 RPD module sources, and the static import graph matches the recorded 851 project module names. The overlay and audit code are supplied for inspection and prospective reproduction; the complete overlay has not yet been rebuilt from source. Please do not interpret a successful data check as independent formal certification.
+This verifies file hashes and reported metrics, not mathematical proof correctness. The source inventory contains all 50 RPD module sources, and the static import graph matches the recorded 851 project module names. The initial publication supplied the overlay for prospective reproduction. The update reports the subsequent public-source reconstruction and its exact limits. Please do not interpret a successful data check as independent formal certification.
 
 ## Pinned references
 

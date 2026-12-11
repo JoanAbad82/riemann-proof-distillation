@@ -1,0 +1,13 @@
+--- public/HybridClosed.lean
++++ local/HybridClosed.lean
+@@ -42,9 +42,9 @@
+   intro n y δ c hy hn hδ hc
+   simpa only [mainAmount] using hC γ hγ_ne h_scalar h_span' hy hn hδ hc
+ 
++variable {D} in
+ /-- Drop-in replacement with the original C signature, using the stronger
+ input index only via monotonicity. This proof does not call integral_forms_long. -/
+-variable {D} in
+ theorem rpd_integral_forms_long_replacement {n : ℕ} {y : Fin n → D.targetForms} {δ c : ℝ}
+     (hy : LinearIndependent ℂ y) (hn : (1 - 4 / D.b ^ 2) * D.targetDim ≤ n)
+     (hδ : D.targetLattice.IndexLe y δ) (hc : D.targetLattice.CovolumeLe y c) :

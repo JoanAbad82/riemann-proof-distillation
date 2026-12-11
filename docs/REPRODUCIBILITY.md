@@ -1,5 +1,8 @@
 # Reproducibility and evidence boundaries
 
+**Update (F28–F29, 11 December 2026):** The 851-module variant was reconstructed from public sources with a documented syntax correction. A targeted replay of 34 affected modules, with the historical elaboration setting for CoefficientField, exactly reproduces the published 220,349-name proof/type closure and 12,262-module inventory. See [the detailed report](REPRODUCTION_UPDATE.md). The original preparation and comparison records below are historical. The direct sequential replay, not the one-command Lake build, was used.
+
+
 ## 1. Pinned inputs and scope
 
 Upstream: `https://github.com/lsernau/grh-lean`, commit `72fead102f663d5c7a407964a13dc0cf9d977207`, directory `grh/` (readable edition). Lean `leanprover/lean4:v4.35.0`, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`. Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. The upstream lake manifest pins remaining dependencies. Use the original Statements and Main theorem types. Do not import Challenge.lean.
@@ -55,3 +58,7 @@ F25 used two isolated arm directories with identical shared cached imports. Each
 Independent reproduction requires (i) a clean source build using the complete overlay, (ii) exact theorem-type and closure/axiom comparison, (iii) validation of the pilot source lineage and any differing upstream artifact provenance, and (iv) a compatible independent proof checker if making a stronger independent checking claim. F24's checker diagnostics were unsuccessful; they were not mathematical failures of F23. External expert review and related-work/novelty assessment are separate from formal verification.
 
 Do not claim RH or GRH has been independently established by this project. The upstream project reports its own proof and verification; we report the effect of replacing parts of that argument within a locally checked environment.
+
+## 6. Direct sequential reconstruction (F28–F29)
+
+After applying the corrected overlay in a disposable upstream checkout and acquiring the pinned public dependencies, compile all project modules in the distributed static import order. Use the same options as F28 except omit -DmaxSynthPendingDepth=3 only for CoefficientField. F29 verified this change in an isolated reverse-import replay. See scripts/replay_public.py for a portable transcription; this new script has not itself been executed as a single fresh build. Do not copy historical GRH/RPD project binaries. Compare the exact two-column declaration and module inventory sets, not just counts. The historical target remains 220,349 names. The strict historical closure and module-inventory criteria were met in the corrected, option-matched replay. This is local public-source reconstruction using pinned external library caches, not a reconstruction of every external library or an independent review by another researcher.

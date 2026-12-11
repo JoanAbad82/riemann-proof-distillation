@@ -255,10 +255,13 @@
     "module": "HybridClosed",
     "file": "source/rpd/HybridClosed.lean",
     "origin": "F05-hybrid-consumer-01/candidates/HybridClosed.lean",
-    "sha256": "2602c3d47b537b08f56ad0aa1094035c42dc990643f3a96a0434966fb4e13a4e",
+    "sha256": "b6977a7b758038c60e3df4f8aebb711589611ce30ad9220fcc2cbd2973894541",
     "historical_olean_sha256": "898b6269239e3b1af7050f03f4d030732d0cfa2c4f4de7ed0b9c98e0545b0dc6",
     "source_manifest_match": true,
-    "f23_reachable_declarations": 0
+    "f23_reachable_declarations": 0,
+    "historical_source_sha256": "2602c3d47b537b08f56ad0aa1094035c42dc990643f3a96a0434966fb4e13a4e",
+    "source_manifest_match_scope": "historical pre-correction source SHA-256; current source differs only by moving doc comment after variable modifier",
+    "correction": "evidence/F29/HybridClosed.patch"
   },
   {
     "module": "HybridClosure",

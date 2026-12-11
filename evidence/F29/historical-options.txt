@@ -1,0 +1,3 @@
+'RPD.rpd_root_mem_coefficientField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RPD.rpd_all_embeddings_mem_coefficientField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RPD.rpd_coefficientField_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
